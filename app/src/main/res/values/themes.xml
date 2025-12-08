@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Базовая тема — ОБЯЗАТЕЛЬНО AppCompat -->
+    <style name="Theme.DiplomTest1" parent="Theme.AppCompat.DayNight.DarkActionBar">
+        <!-- Настройки по желанию -->
+        <item name="colorPrimary">@color/purple_500</item>
+
+    </style>
+</resources>
