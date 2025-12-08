@@ -44,6 +44,11 @@
         <activity
             android:name=".RegisterActivity"
             android:exported="false" />
+
+
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
