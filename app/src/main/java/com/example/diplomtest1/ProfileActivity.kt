@@ -1,5 +1,5 @@
 package com.example.diplomtest1
-
+//ЭТО ПОСЛЕ ВХОДА ИМБОВАЯ  ЛИЧНАЯ СТРАНИЦА
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast

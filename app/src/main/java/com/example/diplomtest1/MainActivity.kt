@@ -1,7 +1,8 @@
 package com.example.diplomtest1
-
+// ГЛАВНАЯ ТУТ АВТОРИЗАЦИЯ ПЕРВОЕ ОКНО
 import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import kotlinx.coroutines.CoroutineScope
@@ -16,7 +17,9 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
+        findViewById<TextView>(R.id.tvGoToRegister).setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
         findViewById<android.widget.Button>(R.id.btnLogin).setOnClickListener {
             val login = findViewById<android.widget.EditText>(R.id.etLogin).text.toString().trim()
             val password = findViewById<android.widget.EditText>(R.id.etPassword).text.toString().trim()
