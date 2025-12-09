@@ -56,5 +56,64 @@
             android:layout_height="wrap_content"
             android:text="Выйти"
             android:layout_marginTop="24dp" />
+
+        <!-- Кнопки для ОХРАННИКА -->
+        <Button
+            android:id="@+id/btnMyShifts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Мои смены"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <!-- Кнопки для МЕНЕДЖЕРА -->
+        <Button
+            android:id="@+id/btnEmployees"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Сотрудники"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnObjects"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Объекты охраны"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnShifts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Наряды"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+
+        <!-- Кнопки для АДМИНИСТРАТОРА -->
+        <Button
+            android:id="@+id/btnUsers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Управление пользователями"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnPaymentTypes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Типы выплат"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

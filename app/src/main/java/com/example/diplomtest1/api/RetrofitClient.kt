@@ -1,5 +1,5 @@
 package com.example.diplomtest1.api
-
+//хз чё это скип
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 

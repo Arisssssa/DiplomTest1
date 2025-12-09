@@ -1,5 +1,8 @@
 package com.example.diplomtest1
 //ДОЛЖНО БЫТЬ РЕГИСТРАЦИЕЙ
+
+
+
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast

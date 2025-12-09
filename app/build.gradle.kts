@@ -74,6 +74,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
 // Для удобной работы с корутинами
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-
-
+    implementation("androidx.cardview:cardview:1.0.0")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("mysql:mysql-connector-java:5.1.49")}

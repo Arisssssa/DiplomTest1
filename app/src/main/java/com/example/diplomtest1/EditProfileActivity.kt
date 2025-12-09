@@ -1,4 +1,5 @@
 package com.example.diplomtest1
+// РЕДАКТИРОВАНИЕ МОЕГО ПРОФИЛЯ
 
 import android.content.Intent
 import android.os.Bundle
@@ -16,8 +17,9 @@ class EditProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit_profile)
 
-        // Get data passed from ProfileActivity
+        // Получаем данные из ProfileActivity
         val userId = intent.getIntExtra("user_id", 0)
+        val employeeId = intent.getIntExtra("employee_id", 0) // ← НОВОЕ!
         val currentLogin = intent.getStringExtra("login") ?: ""
         val currentEmail = intent.getStringExtra("email") ?: ""
         val currentPhone = intent.getStringExtra("phone") ?: ""
@@ -25,7 +27,14 @@ class EditProfileActivity : AppCompatActivity() {
         val currentLastName = intent.getStringExtra("last_name") ?: ""
         val currentMiddleName = intent.getStringExtra("middle_name") ?: ""
 
-        // Populate fields
+        // Проверка корректности
+        if (userId <= 0 || employeeId <= 0) {
+            Toast.makeText(this, "Ошибка: не указан сотрудник", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+
+        // Заполняем поля
         findViewById<android.widget.EditText>(R.id.etEditLogin).setText(currentLogin)
         findViewById<android.widget.EditText>(R.id.etEditEmail).setText(currentEmail)
         findViewById<android.widget.EditText>(R.id.etEditPhone).setText(currentPhone)
@@ -41,14 +50,19 @@ class EditProfileActivity : AppCompatActivity() {
             val newLastName = findViewById<android.widget.EditText>(R.id.etEditLastName).text.toString().trim()
             val newMiddleName = findViewById<android.widget.EditText>(R.id.etEditMiddleName).text.toString().trim()
 
+            // Проверка обязательных полей
             if (newLogin.isEmpty() || newEmail.isEmpty() || newPhone.isEmpty() ||
                 newFirstName.isEmpty() || newLastName.isEmpty()) {
                 Toast.makeText(this, "Заполните все обязательные поля", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // Update in background
+            // Обновление в БД
             CoroutineScope(Dispatchers.IO).launch {
+                var userUpdated = false
+                var empUpdated = false
+                var error: String? = null
+
                 try {
                     val conn = DriverManager.getConnection(
                         DatabaseConfig.URL,
@@ -56,41 +70,49 @@ class EditProfileActivity : AppCompatActivity() {
                         DatabaseConfig.PASS
                     )
 
-                    val stmt = conn.prepareStatement(
-                        "UPDATE users SET login = ?, email = ?, phone = ?, first_name = ?, last_name = ?, middle_name = ? WHERE id = ?"
+                    // 1. Обновляем users (учётные данные)
+                    val userStmt = conn.prepareStatement(
+                        "UPDATE users SET login = ?, email = ?, phone = ? WHERE id = ?"
                     )
-                    stmt.setString(1, newLogin)
-                    stmt.setString(2, newEmail)
-                    stmt.setString(3, newPhone)
-                    stmt.setString(4, newFirstName)
-                    stmt.setString(5, newLastName)
-                    stmt.setString(6, newMiddleName)
-                    stmt.setInt(7, userId)
+                    userStmt.setString(1, newLogin)
+                    userStmt.setString(2, newEmail)
+                    userStmt.setString(3, newPhone)
+                    userStmt.setInt(4, userId)
+                    userUpdated = userStmt.executeUpdate() > 0
+                    userStmt.close()
 
-                    val rowsAffected = stmt.executeUpdate()
-                    stmt.close()
+                    // 2. Обновляем employees (ФИО)
+                    val empStmt = conn.prepareStatement(
+                        "UPDATE employees SET first_name = ?, last_name = ?, middle_name = ? WHERE id = ?"
+                    )
+                    empStmt.setString(1, newFirstName)
+                    empStmt.setString(2, newLastName)
+                    empStmt.setString(3, newMiddleName)
+                    empStmt.setInt(4, employeeId)
+                    empUpdated = empStmt.executeUpdate() > 0
+                    empStmt.close()
+
                     conn.close()
 
                     withContext(Dispatchers.Main) {
-                        if (rowsAffected > 0) {
+                        if (userUpdated && empUpdated) {
                             Toast.makeText(this@EditProfileActivity, "Данные успешно обновлены!", Toast.LENGTH_SHORT).show()
 
-                            // Return to ProfileActivity with updated data
+                            // Возвращаем ТОЛЬКО учётные данные (ФИО будет перезагружено из БД в ProfileActivity)
                             val resultIntent = Intent().apply {
                                 putExtra("updated_login", newLogin)
                                 putExtra("updated_email", newEmail)
                                 putExtra("updated_phone", newPhone)
-                                putExtra("updated_first_name", newFirstName)
-                                putExtra("updated_last_name", newLastName)
-                                putExtra("updated_middle_name", newMiddleName)
+                                // ФИО не возвращаем — ProfileActivity сам загрузит актуальные из employees!
                             }
                             setResult(RESULT_OK, resultIntent)
                             finish()
                         } else {
-                            Toast.makeText(this@EditProfileActivity, "Ошибка обновления", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this@EditProfileActivity, "Часть данных не обновлена", Toast.LENGTH_SHORT).show()
                         }
                     }
                 } catch (e: Exception) {
+                    error = e.message
                     withContext(Dispatchers.Main) {
                         Toast.makeText(this@EditProfileActivity, "Ошибка БД: ${e.message}", Toast.LENGTH_LONG).show()
                         e.printStackTrace()

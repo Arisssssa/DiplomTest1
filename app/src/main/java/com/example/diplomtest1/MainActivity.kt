@@ -1,5 +1,6 @@
 package com.example.diplomtest1
-// ГЛАВНАЯ ТУТ АВТОРИЗАЦИЯ ПЕРВОЕ ОКНО
+// ГЛАВНАЯ — АВТОРИЗАЦИЯ (ПЕРВОЕ ОКНО)
+
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
@@ -10,16 +11,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.sql.DriverManager
-import com.example.diplomtest1.model.User
 
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
         findViewById<TextView>(R.id.tvGoToRegister).setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
+
         findViewById<android.widget.Button>(R.id.btnLogin).setOnClickListener {
             val login = findViewById<android.widget.EditText>(R.id.etLogin).text.toString().trim()
             val password = findViewById<android.widget.EditText>(R.id.etPassword).text.toString().trim()
@@ -29,7 +31,6 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Запускаем подключение в фоне
             CoroutineScope(Dispatchers.IO).launch {
                 try {
                     val connection = DriverManager.getConnection(
@@ -38,30 +39,24 @@ class MainActivity : AppCompatActivity() {
                         DatabaseConfig.PASS
                     )
 
+                    // Запрос БЕЗ ФИО — их нет в users!
                     val stmt = connection.prepareStatement(
-                        "SELECT id, login, email, phone, first_name, last_name, middle_name, role_id, password_hash FROM users WHERE login = ?"
+                        "SELECT id, login, email, phone, role_id, password_hash FROM users WHERE login = ?"
                     )
                     stmt.setString(1, login)
                     val rs = stmt.executeQuery()
 
                     if (rs.next()) {
                         val storedHash = rs.getString("password_hash")
-                        // Проверяем пароль (простой сравнение — НЕБЕЗОПАСНО!)
-                        // В реальности нужно использовать BCrypt или password_verify
                         if (password == storedHash) {
-                            // УСПЕХ
                             withContext(Dispatchers.Main) {
-                                val user = User(
-                                    id = rs.getInt("id"),
-                                    login = rs.getString("login"),
-                                    email = rs.getString("email"),
-                                    phone = rs.getString("phone"),
-                                    firstName = rs.getString("first_name"),
-                                    lastName = rs.getString("last_name"),
-                                    middleName = rs.getString("middle_name"),
-                                    roleId = rs.getInt("role_id")
-                                )
-                                startProfile(user)
+                                val userId = rs.getInt("id")
+                                val userLogin = rs.getString("login")
+                                val userEmail = rs.getString("email")
+                                val userPhone = rs.getString("phone")
+                                val userRoleId = rs.getInt("role_id")
+
+                                startProfile(userId, userLogin, userEmail, userPhone, userRoleId)
                             }
                         } else {
                             withContext(Dispatchers.Main) {
@@ -87,16 +82,14 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun startProfile(user: User) {
+    private fun startProfile(userId: Int, login: String, email: String, phone: String, roleId: Int) {
         val intent = Intent(this, ProfileActivity::class.java).apply {
-            putExtra("user_id", user.id)
-            putExtra("login", user.login)
-            putExtra("email", user.email)
-            putExtra("phone", user.phone)
-            putExtra("first_name", user.firstName)
-            putExtra("last_name", user.lastName)
-            putExtra("middle_name", user.middleName)
-            putExtra("role_id", user.roleId)
+            putExtra("user_id", userId)
+            putExtra("login", login)
+            putExtra("email", email)
+            putExtra("phone", phone)
+            putExtra("role_id", roleId)
+            // ФИО НЕ передаём — ProfileActivity сам загрузит из employees!
         }
         startActivity(intent)
         finish()

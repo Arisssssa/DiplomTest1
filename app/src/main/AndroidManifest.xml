@@ -49,6 +49,17 @@
         <activity
             android:name=".EditProfileActivity"
             android:exported="false" />
+
+
+        <activity
+            android:name=".MyShiftsActivity"
+            android:exported="false" />
+
+        <activity android:name=".EmployeesListActivity" android:exported="false" />
+        <activity android:name=".ObjectsListActivity" android:exported="false" />
+        <activity android:name=".ShiftsListActivity" android:exported="false" />
+        <activity android:name=".UsersListActivity" android:exported="false" />
+        <activity android:name=".PaymentTypesActivity" android:exported="false" />
     </application>
 
 </manifest>
