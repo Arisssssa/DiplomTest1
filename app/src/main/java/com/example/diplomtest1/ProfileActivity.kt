@@ -189,7 +189,7 @@ class ProfileActivity : AppCompatActivity() {
     private fun setupButtons() {
         val data = currentProfileData ?: return
 
-        // Кнопка редактирования (текущая логика)
+        // Кнопка редактирования профиля
         binding.btnEditProfile.setOnClickListener {
             val intent = Intent(this, EditProfileActivity::class.java).apply {
                 putExtra("user_id", data.userId)
@@ -210,37 +210,54 @@ class ProfileActivity : AppCompatActivity() {
             finish()
         }
 
-        // Кнопки по ролям
+        // Показываем карточки в зависимости от роли
         when (data.roleId) {
-            3 -> {
-                binding.btnMyShifts.visibility = View.VISIBLE
+            3 -> { // ОХРАННИК
+                binding.cardGuard.visibility = View.VISIBLE
+                binding.cardManager.visibility = View.GONE
+                binding.cardAdmin.visibility = View.GONE
+
                 binding.btnMyShifts.setOnClickListener {
                     startActivity(Intent(this, MyShiftsActivity::class.java).apply {
                         putExtra("user_id", data.userId)
                     })
                 }
             }
-            2 -> {
-                binding.btnEmployees.visibility = View.VISIBLE
-                binding.btnObjects.visibility = View.VISIBLE
-                binding.btnShifts.visibility = View.VISIBLE
+            2 -> { // МЕНЕДЖЕР
+                binding.cardGuard.visibility = View.GONE
+                binding.cardManager.visibility = View.VISIBLE
+                binding.cardAdmin.visibility = View.GONE
 
-                binding.btnEmployees.setOnClickListener { startActivity(Intent(this, EmployeesListActivity::class.java)) }
-                binding.btnObjects.setOnClickListener { startActivity(Intent(this, ObjectsListActivity::class.java)) }
-                binding.btnShifts.setOnClickListener { startActivity(Intent(this, ShiftsListActivity::class.java)) }
+                binding.btnEmployees.setOnClickListener {
+                    startActivity(Intent(this, EmployeesListActivity::class.java))
+                }
+                binding.btnObjects.setOnClickListener {
+                    startActivity(Intent(this, ObjectsListActivity::class.java))
+                }
+                binding.btnShifts.setOnClickListener {
+                    startActivity(Intent(this, ShiftsListActivity::class.java))
+                }
             }
-            1 -> {
-                binding.btnUsers.visibility = View.VISIBLE
-                binding.btnPaymentTypes.visibility = View.VISIBLE
-                binding.btnEmployees.visibility = View.VISIBLE
-                binding.btnObjects.visibility = View.VISIBLE
-                binding.btnShifts.visibility = View.VISIBLE
+            1 -> { // АДМИНИСТРАТОР
+                binding.cardGuard.visibility = View.GONE
+                binding.cardManager.visibility = View.GONE
+                binding.cardAdmin.visibility = View.VISIBLE
 
-                binding.btnUsers.setOnClickListener { startActivity(Intent(this, UsersListActivity::class.java)) }
-                binding.btnPaymentTypes.setOnClickListener { startActivity(Intent(this, PaymentTypesActivity::class.java)) }
-                binding.btnEmployees.setOnClickListener { startActivity(Intent(this, EmployeesListActivity::class.java)) }
-                binding.btnObjects.setOnClickListener { startActivity(Intent(this, ObjectsListActivity::class.java)) }
-                binding.btnShifts.setOnClickListener { startActivity(Intent(this, ShiftsListActivity::class.java)) }
+                binding.btnUsers.setOnClickListener {
+                    startActivity(Intent(this, UsersListActivity::class.java))
+                }
+                binding.btnPaymentTypes.setOnClickListener {
+                    startActivity(Intent(this, PaymentTypesActivity::class.java))
+                }
+                binding.btnEmployeesAdmin.setOnClickListener {
+                    startActivity(Intent(this, EmployeesListActivity::class.java))
+                }
+                binding.btnObjectsAdmin.setOnClickListener {
+                    startActivity(Intent(this, ObjectsListActivity::class.java))
+                }
+                binding.btnShiftsAdmin.setOnClickListener {
+                    startActivity(Intent(this, ShiftsListActivity::class.java))
+                }
             }
         }
     }
