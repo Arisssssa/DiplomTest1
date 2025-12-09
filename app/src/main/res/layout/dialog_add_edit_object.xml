@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- Название -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/edittext_background"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Название объекта *"
+                android:textSize="14sp"
+                android:textColor="#388E3C"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/etObjectName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Введите название"
+                android:inputType="text"
+                android:textSize="16sp"
+                android:textColor="#1B5E20"
+                android:background="@android:color/transparent"
+                android:maxLines="1"/>
+        </LinearLayout>
+
+        <!-- Адрес -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/edittext_background"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Адрес объекта *"
+                android:textSize="14sp"
+                android:textColor="#388E3C"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/etObjectAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Введите адрес"
+                android:inputType="textPostalAddress"
+                android:textSize="16sp"
+                android:textColor="#1B5E20"
+                android:background="@android:color/transparent"
+                android:maxLines="3"/>
+        </LinearLayout>
+
+        <!-- Описание -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/edittext_background"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Описание (необязательно)"
+                android:textSize="14sp"
+                android:textColor="#388E3C"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/etObjectDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Дополнительная информация"
+                android:inputType="textMultiLine"
+                android:textSize="16sp"
+                android:textColor="#1B5E20"
+                android:background="@android:color/transparent"
+                android:minLines="3"
+                android:maxLines="5"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="* - обязательные поля"
+            android:textSize="12sp"
+            android:textColor="#81C784"
+            android:layout_marginTop="8dp"/>
+
+    </LinearLayout>
+</ScrollView>
