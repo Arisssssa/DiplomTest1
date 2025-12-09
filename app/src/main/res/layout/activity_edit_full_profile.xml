@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Фамилия -->
+            <TextView
+                android:id="@+id/tvLastNameLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Фамилия"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"/>
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etLastName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Введите фамилию"
+                android:inputType="textPersonName"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Имя -->
+            <TextView
+                android:id="@+id/tvFirstNameLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Имя"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etFirstName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Введите имя"
+                android:inputType="textPersonName"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Отчество -->
+            <TextView
+                android:id="@+id/tvMiddleNameLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Отчество"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etMiddleName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Введите отчество"
+                android:inputType="textPersonName"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Дата рождения -->
+            <TextView
+                android:id="@+id/tvBirthDateLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Дата рождения"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etBirthDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="дд.мм.гггг"
+                android:inputType="date"
+                android:focusable="false"
+                android:clickable="true"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Серия паспорта -->
+            <TextView
+                android:id="@+id/tvPassportSeriesLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Серия паспорта"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etPassportSeries"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="XXXX"
+                android:inputType="number"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Адрес -->
+            <TextView
+                android:id="@+id/tvAddressLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Адрес"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Введите адрес"
+                android:inputType="textPostalAddress"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Телефон -->
+            <TextView
+                android:id="@+id/tvPhoneLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Телефон"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="+7XXXXXXXXXX"
+                android:inputType="phone"
+                android:layout_marginTop="4dp"/>
+
+            <!-- СНИЛС -->
+            <TextView
+                android:id="@+id/tvSnilsLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="СНИЛС"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etSnils"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="XXX-XXX-XXX XX"
+                android:inputType="number"
+                android:layout_marginTop="4dp"/>
+
+            <!-- ИНН -->
+            <TextView
+                android:id="@+id/tvInnLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ИНН"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etInn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="XXXXXXXXXXXX"
+                android:inputType="number"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Статус -->
+            <TextView
+                android:id="@+id/tvStatusLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Статус"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Введите статус"
+                android:inputType="text"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Кнопка сохранения -->
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Сохранить"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="@color/purple_500"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

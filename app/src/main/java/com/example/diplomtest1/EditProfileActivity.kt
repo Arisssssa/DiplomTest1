@@ -1,5 +1,5 @@
 package com.example.diplomtest1
-// РЕДАКТИРОВАНИЕ МОЕГО ПРОФИЛЯ
+// РЕДАКТИРОВАНИЕ МОЕГО ПРОФИЛЯ БАЗОВО
 
 import android.content.Intent
 import android.os.Bundle

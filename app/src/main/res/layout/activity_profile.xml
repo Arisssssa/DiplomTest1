@@ -115,5 +115,15 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_settings"
+        android:padding="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+
+        android:layout_margin="16dp" />
     </LinearLayout>
 </ScrollView>

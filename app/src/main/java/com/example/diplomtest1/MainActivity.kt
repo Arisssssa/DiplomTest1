@@ -3,6 +3,7 @@ package com.example.diplomtest1
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -78,6 +79,39 @@ class MainActivity : AppCompatActivity() {
                         e.printStackTrace()
                     }
                 }
+            }
+        }
+    }
+
+    // Добавьте эту функцию для тестирования соединения
+    private fun testDatabaseConnection() {
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val conn = DriverManager.getConnection(
+                    DatabaseConfig.URL,
+                    DatabaseConfig.USER,
+                    DatabaseConfig.PASS
+                )
+
+                // Проверить структуру таблицы
+                val stmt = conn.createStatement()
+                val rs = stmt.executeQuery("DESCRIBE users")
+
+                Log.d("DB_TEST", "=== USERS TABLE STRUCTURE ===")
+                while (rs.next()) {
+                    val field = rs.getString("Field")
+                    val type = rs.getString("Type")
+                    val nullAllowed = rs.getString("Null")
+                    val key = rs.getString("Key")
+                    val defaultValue = rs.getString("Default")
+                    Log.d("DB_TEST", "$field | $type | $nullAllowed | $key | $defaultValue")
+                }
+                rs.close()
+                stmt.close()
+                conn.close()
+
+            } catch (e: Exception) {
+                Log.e("DB_TEST", "Error testing database", e)
             }
         }
     }

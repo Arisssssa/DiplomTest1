@@ -1,6 +1,6 @@
 package com.example.diplomtest1
-// ЭТО ЛИЧНАЯ СТРАНИЦА ПОСЛЕ ВХОДА
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -12,6 +12,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.sql.DriverManager
+import java.text.SimpleDateFormat
+import java.util.*
 
 data class ProfileData(
     val userId: Int,
@@ -22,13 +24,20 @@ data class ProfileData(
     val firstName: String,
     val lastName: String,
     val middleName: String,
-    val roleId: Int
+    val roleId: Int,
+    val birthDate: String?, // DATE
+    val passportSeries: String?,
+    val address: String?,
+    val snils: String?,
+    val inn: String?,
+    val status: String?
 )
 
 class ProfileActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityProfileBinding
     private var currentProfileData: ProfileData? = null
+    private var currentFullProfileDialog: android.app.AlertDialog? = null // Сохраняем ссылку на диалог
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,10 +57,15 @@ class ProfileActivity : AppCompatActivity() {
         }
 
         loadEmployeeData(userId, login, email, phone, roleId)
+
+        // ШЕСТЕРЁНКА — НАСТРОЙКИ ПРОФИЛЯ
+        binding.ivSettings.setOnClickListener {
+            showFullProfileDialog()
+        }
     }
 
     private fun loadEmployeeData(userId: Int, login: String, email: String, phone: String, roleId: Int) {
-        binding.progressBar.visibility = View.VISIBLE // Добавь ProgressBar в layout, если нет
+        binding.progressBar.visibility = View.VISIBLE
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -82,8 +96,13 @@ class ProfileActivity : AppCompatActivity() {
                     return@launch
                 }
 
-                // Получаем ФИО из employees
-                val empStmt = conn.prepareStatement("SELECT first_name, last_name, middle_name FROM employees WHERE id = ?")
+                // Получаем ВСЕ данные из employees
+                val empStmt = conn.prepareStatement("""
+                    SELECT first_name, last_name, middle_name, 
+                           birth_date, passport_series, address, 
+                           phone, snils, inn, status
+                    FROM employees WHERE id = ?
+                """.trimIndent())
                 empStmt.setInt(1, employeeId)
                 val empRs = empStmt.executeQuery()
 
@@ -92,21 +111,40 @@ class ProfileActivity : AppCompatActivity() {
                     val lastName = empRs.getString("last_name")
                     val middleName = empRs.getString("middle_name")
 
+                    val birthDate = empRs.getDate("birth_date")?.let { date ->
+                        SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(date)
+                    }
+                    val passportSeries = empRs.getString("passport_series")
+                    val address = empRs.getString("address")
+                    val phoneFromEmp = empRs.getString("phone") // ← из employees (может отличаться от users.phone)
+                    val snils = empRs.getString("snils")
+                    val inn = empRs.getString("inn")
+                    val status = empRs.getString("status")
+
                     withContext(Dispatchers.Main) {
                         currentProfileData = ProfileData(
                             userId = userId,
                             employeeId = employeeId,
                             login = login,
                             email = email,
-                            phone = phone,
+                            phone = phoneFromEmp.takeIf { it.isNotEmpty() } ?: phone, // если пусто — берём из users
                             firstName = firstName,
                             lastName = lastName,
                             middleName = middleName,
-                            roleId = roleId
+                            roleId = roleId,
+                            birthDate = birthDate,
+                            passportSeries = passportSeries,
+                            address = address,
+                            snils = snils,
+                            inn = inn,
+                            status = status
                         )
 
                         updateProfileUI()
                         setupButtons()
+
+                        // ОБНОВЛЯЕМ ДИАЛОГ, ЕСЛИ ОН ОТКРЫТ
+                        updateFullProfileDialog()
                     }
                 } else {
                     withContext(Dispatchers.Main) {
@@ -151,7 +189,7 @@ class ProfileActivity : AppCompatActivity() {
     private fun setupButtons() {
         val data = currentProfileData ?: return
 
-        // Кнопка редактирования
+        // Кнопка редактирования (текущая логика)
         binding.btnEditProfile.setOnClickListener {
             val intent = Intent(this, EditProfileActivity::class.java).apply {
                 putExtra("user_id", data.userId)
@@ -207,10 +245,103 @@ class ProfileActivity : AppCompatActivity() {
         }
     }
 
+    @SuppressLint("MissingInflatedId")
+    private fun showFullProfileDialog() {
+        val data = currentProfileData ?: return
+
+        // Закрываем предыдущий диалог, если он открыт
+        currentFullProfileDialog?.dismiss()
+
+        val dialogView = layoutInflater.inflate(R.layout.dialog_full_profile, null)
+
+        // Заполняем диалог
+        updateDialogViews(dialogView, data)
+
+        // Кнопка редактирования — только для админа
+        val btnEdit = dialogView.findViewById<android.widget.Button>(R.id.btnEditFullProfile)
+        if (data.roleId != 1) { // Только админ может редактировать полную информацию
+            btnEdit.isEnabled = false
+            btnEdit.alpha = 0.5f
+            btnEdit.text = "Только администратор"
+        } else {
+            btnEdit.setOnClickListener {
+                val intent = Intent(this, EditFullProfileActivity::class.java).apply {
+                    putExtra("employee_id", data.employeeId)
+                    putExtra("first_name", data.firstName)
+                    putExtra("last_name", data.lastName)
+                    putExtra("middle_name", data.middleName)
+                    putExtra("birth_date", data.birthDate)
+                    putExtra("passport_series", data.passportSeries)
+                    putExtra("address", data.address)
+                    putExtra("phone", data.phone)
+                    putExtra("snils", data.snils)
+                    putExtra("inn", data.inn)
+                    putExtra("status", data.status)
+                }
+                startActivityForResult(intent, 1002)
+            }
+        }
+
+        // Создаём и показываем диалог
+        val builder = android.app.AlertDialog.Builder(this)
+            .setTitle("Подробная информация")
+            .setView(dialogView)
+            .setPositiveButton("Закрыть") { dialog, _ ->
+                dialog.dismiss()
+                currentFullProfileDialog = null // Очищаем ссылку при закрытии
+            }
+            .setOnDismissListener {
+                currentFullProfileDialog = null // Очищаем ссылку при закрытии
+            }
+
+        currentFullProfileDialog = builder.create()
+        currentFullProfileDialog?.show()
+    }
+
+    /**
+     * Обновляет данные в диалоге полной информации
+     */
+    private fun updateDialogViews(dialogView: View, data: ProfileData) {
+        dialogView.findViewById<android.widget.TextView>(R.id.tvFullNameDialog).text =
+            "${data.lastName} ${data.firstName} ${data.middleName}"
+        dialogView.findViewById<android.widget.TextView>(R.id.tvLoginDialog).text =
+            "Логин: ${data.login}"
+        dialogView.findViewById<android.widget.TextView>(R.id.tvEmailDialog).text =
+            "Email: ${data.email}"
+        dialogView.findViewById<android.widget.TextView>(R.id.tvPhoneDialog).text =
+            "Телефон: ${data.phone}"
+        dialogView.findViewById<android.widget.TextView>(R.id.tvBirthDate).text =
+            "Дата рождения: ${data.birthDate ?: "Не указана"}"
+        dialogView.findViewById<android.widget.TextView>(R.id.tvPassport).text =
+            "Паспорт: ${data.passportSeries ?: "Не указан"}"
+        dialogView.findViewById<android.widget.TextView>(R.id.tvAddress).text =
+            "Адрес: ${data.address ?: "Не указан"}"
+        dialogView.findViewById<android.widget.TextView>(R.id.tvSnils).text =
+            "СНИЛС: ${data.snils ?: "Не указан"}"
+        dialogView.findViewById<android.widget.TextView>(R.id.tvInn).text =
+            "ИНН: ${data.inn ?: "Не указан"}"
+        dialogView.findViewById<android.widget.TextView>(R.id.tvStatus).text =
+            "Статус: ${data.status ?: "Не указан"}"
+    }
+
+    /**
+     * Обновляет открытый диалог новыми данными
+     */
+    private fun updateFullProfileDialog() {
+        val data = currentProfileData ?: return
+        val dialog = currentFullProfileDialog ?: return
+
+        // Обновляем View внутри диалога
+        val dialogView = dialog.findViewById<View>(android.R.id.custom)
+        if (dialogView != null) {
+            updateDialogViews(dialogView, data)
+        }
+    }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == 1001 && resultCode == RESULT_OK) {
-            // Перезагружаем данные из базы (надёжнее, чем доверять интенту)
+        if ((requestCode == 1001 || requestCode == 1002) && resultCode == RESULT_OK) {
+            // Перезагружаем данные после редактирования
             val originalData = currentProfileData ?: return
             loadEmployeeData(
                 userId = originalData.userId,
@@ -220,5 +351,12 @@ class ProfileActivity : AppCompatActivity() {
                 roleId = originalData.roleId
             )
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        // Закрываем диалог при уничтожении активити
+        currentFullProfileDialog?.dismiss()
+        currentFullProfileDialog = null
     }
 }

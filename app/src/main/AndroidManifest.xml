@@ -54,6 +54,11 @@
         <activity
             android:name=".MyShiftsActivity"
             android:exported="false" />
+        <activity
+            android:name=".EditFullProfileActivity"
+            android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
+            android:exported="false" />
+
 
         <activity android:name=".EmployeesListActivity" android:exported="false" />
         <activity android:name=".ObjectsListActivity" android:exported="false" />
