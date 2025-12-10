@@ -1,11 +1,13 @@
 package com.example.diplomtest1
 
-import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -37,28 +39,52 @@ class ObjectsListActivity : AppCompatActivity() {
     private val objectsList = mutableListOf<SecurityObject>()
     private var userRoleId = 0 // 1-админ, 2-менеджер, 3-охранник
 
+    // 🔍 Сортировка и фильтрация
+    private var currentSortOrder = SortOrder.BY_CREATED_AT_DESC
+    private var currentFilter: FilterOption = FilterOption.ALL
+
+    enum class SortOrder {
+        BY_CREATED_AT_ASC,
+        BY_CREATED_AT_DESC,
+        BY_NAME_ASC
+    }
+
+    enum class FilterOption {
+        ALL,
+        WITH_DESCRIPTION,
+        WITHOUT_DESCRIPTION
+    }
+
+    private val dateFormatter = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityObjectsListBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Получаем роль пользователя из Intent
         userRoleId = intent.getIntExtra("role_id", 0)
+        Log.d("ObjectsListActivity", "User role ID: $userRoleId")
 
         setupRecyclerView()
-        setupFloatingActionButton()
+        setupAddButton()
+        setupSearchAndFilters()
+
         loadObjects()
+
+        binding.toolbar.setNavigationOnClickListener {
+            onBackPressed()
+        }
     }
 
     private fun setupRecyclerView() {
-        objectsAdapter = ObjectsAdapter(objectsList, userRoleId,
-            onEditClick = { objectItem ->
-                showEditObjectDialog(objectItem)
-            },
-            onDeleteClick = { objectItem ->
-                showDeleteConfirmationDialog(objectItem)
+        objectsAdapter = ObjectsAdapter(
+            objects = emptyList(),
+            userRoleId = userRoleId
+        ) { objectItem ->
+            if (userRoleId == 1 || userRoleId == 2) {
+                showObjectActionsDialog(objectItem)
             }
-        )
+        }
 
         binding.recyclerViewObjects.apply {
             layoutManager = LinearLayoutManager(this@ObjectsListActivity)
@@ -66,15 +92,65 @@ class ObjectsListActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupFloatingActionButton() {
-        // Показываем кнопку добавления только для админа и менеджера
+    private fun setupAddButton() {
         if (userRoleId == 1 || userRoleId == 2) {
-            binding.fabAddObject.visibility = View.VISIBLE
-            binding.fabAddObject.setOnClickListener {
+            binding.btnAddObject.visibility = View.VISIBLE
+            binding.btnAddObject.setOnClickListener {
                 showAddObjectDialog()
             }
         } else {
-            binding.fabAddObject.visibility = View.GONE
+            binding.btnAddObject.visibility = View.GONE
+        }
+    }
+
+    // 🔍 НОВОЕ: Настройка поиска, сортировки и фильтрации
+    private fun setupSearchAndFilters() {
+        binding.etSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                applyFiltersAndSort()
+            }
+        })
+
+        binding.btnSort.setOnClickListener {
+            val options = arrayOf("По дате ↑", "По дате ↓", "По названию")
+            AlertDialog.Builder(this)
+                .setTitle("Сортировка")
+                .setItems(options) { _, which ->
+                    currentSortOrder = when (which) {
+                        0 -> SortOrder.BY_CREATED_AT_ASC
+                        1 -> SortOrder.BY_CREATED_AT_DESC
+                        2 -> SortOrder.BY_NAME_ASC
+                        else -> SortOrder.BY_CREATED_AT_DESC
+                    }
+                    applyFiltersAndSort()
+                }
+                .show()
+        }
+
+        binding.btnFilter.setOnClickListener {
+            val options = arrayOf("Все объекты", "С описанием", "Без описания")
+            val currentIndex = when (currentFilter) {
+                FilterOption.ALL -> 0
+                FilterOption.WITH_DESCRIPTION -> 1
+                FilterOption.WITHOUT_DESCRIPTION -> 2
+            }
+
+            AlertDialog.Builder(this)
+                .setTitle("Фильтр")
+                .setSingleChoiceItems(options, currentIndex) { dialog, which ->
+                    currentFilter = when (which) {
+                        0 -> FilterOption.ALL
+                        1 -> FilterOption.WITH_DESCRIPTION
+                        2 -> FilterOption.WITHOUT_DESCRIPTION
+                        else -> FilterOption.ALL
+                    }
+                    applyFiltersAndSort()
+                    dialog.dismiss()
+                }
+                .setNegativeButton("Отмена", null)
+                .show()
         }
     }
 
@@ -89,20 +165,18 @@ class ObjectsListActivity : AppCompatActivity() {
                     DatabaseConfig.PASS
                 )
 
-                val stmt = conn.createStatement()
-                val rs = stmt.executeQuery("""
+                val rs = conn.createStatement().executeQuery("""
                     SELECT id, name, address, description, created_at 
                     FROM objects 
                     ORDER BY created_at DESC
                 """.trimIndent())
 
-                objectsList.clear()
+                val tempList = mutableListOf<SecurityObject>()
                 while (rs.next()) {
                     val createdAt = rs.getTimestamp("created_at")
-                    val formattedDate = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
-                        .format(createdAt)
+                    val formattedDate = dateFormatter.format(createdAt)
 
-                    objectsList.add(SecurityObject(
+                    tempList.add(SecurityObject(
                         id = rs.getInt("id"),
                         name = rs.getString("name"),
                         address = rs.getString("address"),
@@ -112,31 +186,70 @@ class ObjectsListActivity : AppCompatActivity() {
                 }
 
                 rs.close()
-                stmt.close()
                 conn.close()
 
                 withContext(Dispatchers.Main) {
-                    objectsAdapter.notifyDataSetChanged()
-                    updateEmptyState()
+                    objectsList.clear()
+                    objectsList.addAll(tempList)
+                    applyFiltersAndSort()
                     binding.progressBar.visibility = View.GONE
                 }
 
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
                     binding.progressBar.visibility = View.GONE
-                    Toast.makeText(
-                        this@ObjectsListActivity,
-                        "Ошибка загрузки: ${e.message}",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    Toast.makeText(this@ObjectsListActivity, "Ошибка загрузки: ${e.message}", Toast.LENGTH_LONG).show()
                     e.printStackTrace()
                 }
             }
         }
     }
 
-    private fun updateEmptyState() {
-        if (objectsList.isEmpty()) {
+    // 🔍 НОВОЕ: Применение фильтров, поиска и сортировки
+    private fun applyFiltersAndSort() {
+        var filtered = objectsList.toMutableList()
+
+        // Поиск
+        val query = binding.etSearch.text.toString().lowercase().trim()
+        if (query.isNotEmpty()) {
+            filtered = filtered.filter { obj ->
+                obj.name.lowercase().contains(query) ||
+                        obj.address.lowercase().contains(query) ||
+                        (obj.description?.lowercase()?.contains(query) ?: false)
+            }.toMutableList()
+        }
+
+        // Фильтрация
+        filtered = when (currentFilter) {
+            FilterOption.ALL -> filtered
+            FilterOption.WITH_DESCRIPTION -> filtered.filter { !it.description.isNullOrEmpty() }.toMutableList()
+            FilterOption.WITHOUT_DESCRIPTION -> filtered.filter { it.description.isNullOrEmpty() }.toMutableList()
+        }
+
+        // Сортировка
+        filtered.sortWith(
+            when (currentSortOrder) {
+                SortOrder.BY_CREATED_AT_ASC -> compareBy { parseDate(it.createdAt) }
+                SortOrder.BY_CREATED_AT_DESC -> compareByDescending { parseDate(it.createdAt) }
+                SortOrder.BY_NAME_ASC -> compareBy { it.name }
+            }
+        )
+
+        // Обновление UI
+        objectsAdapter.updateObjects(filtered)
+        updateEmptyStateFiltered(filtered.isEmpty())
+    }
+
+    private fun parseDate(dateStr: String): Date? {
+        return try {
+            dateFormatter.parse(dateStr)
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun updateEmptyStateFiltered(isEmpty: Boolean) {
+        if (isEmpty) {
             binding.emptyState.visibility = View.VISIBLE
             binding.recyclerViewObjects.visibility = View.GONE
         } else {
@@ -145,14 +258,30 @@ class ObjectsListActivity : AppCompatActivity() {
         }
     }
 
+    // =============== ОСТАЛЬНОЙ КОД (без изменений) ===============
+
+    private fun showObjectActionsDialog(objectItem: SecurityObject) {
+        val options = arrayOf("Редактировать", "Удалить")
+        AlertDialog.Builder(this)
+            .setTitle(objectItem.name)
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> showEditObjectDialog(objectItem)
+                    1 -> showDeleteConfirmationDialog(objectItem)
+                }
+            }
+            .setNegativeButton("Отмена", null)
+            .show()
+    }
+
     private fun showAddObjectDialog() {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_add_edit_object, null)
 
-        val etName = dialogView.findViewById<TextView>(R.id.etObjectName)
-        val etAddress = dialogView.findViewById<TextView>(R.id.etObjectAddress)
-        val etDescription = dialogView.findViewById<TextView>(R.id.etObjectDescription)
+        val etName = dialogView.findViewById<EditText>(R.id.etObjectName)
+        val etAddress = dialogView.findViewById<EditText>(R.id.etObjectAddress)
+        val etDescription = dialogView.findViewById<EditText>(R.id.etObjectDescription)
 
-        val dialog = AlertDialog.Builder(this)
+        AlertDialog.Builder(this)
             .setTitle("Добавить объект")
             .setView(dialogView)
             .setPositiveButton("Добавить") { dialog, _ ->
@@ -166,25 +295,24 @@ class ObjectsListActivity : AppCompatActivity() {
                 }
 
                 addObject(name, address, if (description.isEmpty()) null else description)
+                dialog.dismiss()
             }
             .setNegativeButton("Отмена", null)
-            .create()
-
-        dialog.show()
+            .show()
     }
 
     private fun showEditObjectDialog(objectItem: SecurityObject) {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_add_edit_object, null)
 
-        val etName = dialogView.findViewById<TextView>(R.id.etObjectName)
-        val etAddress = dialogView.findViewById<TextView>(R.id.etObjectAddress)
-        val etDescription = dialogView.findViewById<TextView>(R.id.etObjectDescription)
+        val etName = dialogView.findViewById<EditText>(R.id.etObjectName)
+        val etAddress = dialogView.findViewById<EditText>(R.id.etObjectAddress)
+        val etDescription = dialogView.findViewById<EditText>(R.id.etObjectDescription)
 
-        etName.text = objectItem.name
-        etAddress.text = objectItem.address
-        etDescription.text = objectItem.description ?: ""
+        etName.setText(objectItem.name)
+        etAddress.setText(objectItem.address)
+        etDescription.setText(objectItem.description ?: "")
 
-        val dialog = AlertDialog.Builder(this)
+        AlertDialog.Builder(this)
             .setTitle("Редактировать объект")
             .setView(dialogView)
             .setPositiveButton("Сохранить") { dialog, _ ->
@@ -198,11 +326,10 @@ class ObjectsListActivity : AppCompatActivity() {
                 }
 
                 updateObject(objectItem.id, name, address, if (description.isEmpty()) null else description)
+                dialog.dismiss()
             }
             .setNegativeButton("Отмена", null)
-            .create()
-
-        dialog.show()
+            .show()
     }
 
     private fun addObject(name: String, address: String, description: String?) {
@@ -237,11 +364,7 @@ class ObjectsListActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
                     binding.progressBar.visibility = View.GONE
-                    Toast.makeText(
-                        this@ObjectsListActivity,
-                        "Ошибка: ${e.message}",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    Toast.makeText(this@ObjectsListActivity, "Ошибка: ${e.message}", Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -281,11 +404,7 @@ class ObjectsListActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
                     binding.progressBar.visibility = View.GONE
-                    Toast.makeText(
-                        this@ObjectsListActivity,
-                        "Ошибка: ${e.message}",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    Toast.makeText(this@ObjectsListActivity, "Ошибка: ${e.message}", Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -297,8 +416,11 @@ class ObjectsListActivity : AppCompatActivity() {
             .setMessage("Вы уверены, что хотите удалить объект \"${objectItem.name}\"?")
             .setPositiveButton("Удалить") { dialog, _ ->
                 deleteObject(objectItem.id)
+                dialog.dismiss()
             }
-            .setNegativeButton("Отмена", null)
+            .setNegativeButton("Отмена") { dialog, _ ->
+                dialog.dismiss()
+            }
             .show()
     }
 
@@ -327,11 +449,7 @@ class ObjectsListActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
                     binding.progressBar.visibility = View.GONE
-                    Toast.makeText(
-                        this@ObjectsListActivity,
-                        "Ошибка: ${e.message}",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    Toast.makeText(this@ObjectsListActivity, "Ошибка: ${e.message}", Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -343,22 +461,19 @@ class ObjectsListActivity : AppCompatActivity() {
     }
 }
 
+// =============== АДАПТЕР ===============
 class ObjectsAdapter(
-    private val objects: List<SecurityObject>,
+    private var objects: List<SecurityObject> = emptyList(),
     private val userRoleId: Int,
-    private val onEditClick: (SecurityObject) -> Unit,
-    private val onDeleteClick: (SecurityObject) -> Unit
+    private val onCardClick: (SecurityObject) -> Unit
 ) : RecyclerView.Adapter<ObjectsAdapter.ObjectViewHolder>() {
 
     class ObjectViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val cardView: LinearLayout = view.findViewById(R.id.cardObject)
         val tvName: TextView = view.findViewById(R.id.tvObjectName)
         val tvAddress: TextView = view.findViewById(R.id.tvObjectAddress)
         val tvDescription: TextView = view.findViewById(R.id.tvObjectDescription)
         val tvCreatedAt: TextView = view.findViewById(R.id.tvObjectCreatedAt)
-        val btnEdit: Button = view.findViewById(R.id.btnEditObject)
-        val btnDelete: Button = view.findViewById(R.id.btnDeleteObject)
-        val layoutActions: LinearLayout = view.findViewById(R.id.layoutObjectActions)
+        val cardView: LinearLayout = view.findViewById(R.id.cardObject)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ObjectViewHolder {
@@ -368,28 +483,28 @@ class ObjectsAdapter(
     }
 
     override fun onBindViewHolder(holder: ObjectViewHolder, position: Int) {
-        val objectItem = objects[position]
+        val item = objects[position]
+        holder.tvName.text = item.name
+        holder.tvAddress.text = item.address
+        holder.tvCreatedAt.text = "Добавлен: ${item.createdAt}"
 
-        holder.tvName.text = objectItem.name
-        holder.tvAddress.text = objectItem.address
-        holder.tvCreatedAt.text = "Добавлен: ${objectItem.createdAt}"
-
-        if (!objectItem.description.isNullOrEmpty()) {
-            holder.tvDescription.text = objectItem.description
+        if (!item.description.isNullOrEmpty()) {
+            holder.tvDescription.text = item.description
             holder.tvDescription.visibility = View.VISIBLE
         } else {
             holder.tvDescription.visibility = View.GONE
         }
 
-        // Показываем кнопки действий только для админа и менеджера
-        if (userRoleId == 1 || userRoleId == 2) {
-            holder.layoutActions.visibility = View.VISIBLE
-            holder.btnEdit.setOnClickListener { onEditClick(objectItem) }
-            holder.btnDelete.setOnClickListener { onDeleteClick(objectItem) }
-        } else {
-            holder.layoutActions.visibility = View.GONE
+        holder.cardView.setOnClickListener {
+            onCardClick(item)
         }
     }
 
     override fun getItemCount() = objects.size
+
+    // НОВОЕ: метод для обновления списка
+    fun updateObjects(newObjects: List<SecurityObject>) {
+        this.objects = newObjects
+        notifyDataSetChanged()
+    }
 }

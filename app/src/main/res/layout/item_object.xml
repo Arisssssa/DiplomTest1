@@ -1,31 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/cardObject"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="@drawable/card_background"
     android:layout_marginBottom="16dp"
-    android:padding="20dp">
+    android:padding="16dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
 
-    <!-- Иконка объекта -->
-    <LinearLayout
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@drawable/object_circle_bg"
-        android:gravity="center"
-        android:layout_marginBottom="12dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="🏢"
-            android:textSize="20sp"
-            android:textColor="#FFFFFF"/>
-    </LinearLayout>
-
-    <!-- Название объекта -->
     <TextView
         android:id="@+id/tvObjectName"
         android:layout_width="wrap_content"
@@ -33,85 +19,34 @@
         android:text="Название объекта"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:textColor="#2E7D32"
-        android:layout_marginBottom="8dp"/>
+        android:textColor="#2E7D32"/>
 
-    <!-- Адрес -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="8dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="📍"
-            android:textSize="14sp"
-            android:layout_marginEnd="8dp"/>
-
-        <TextView
-            android:id="@+id/tvObjectAddress"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Адрес объекта"
-            android:textSize="14sp"
-            android:textColor="#1B5E20"/>
-    </LinearLayout>
-
-    <!-- Описание -->
     <TextView
-        android:id="@+id/tvObjectDescription"
-        android:layout_width="match_parent"
+        android:id="@+id/tvObjectAddress"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Описание объекта"
+        android:text="Адрес"
         android:textSize="14sp"
         android:textColor="#757575"
-        android:layout_marginBottom="12dp"
-        android:lineSpacingExtra="4dp"/>
+        android:layout_marginTop="4dp"/>
 
-    <!-- Дата создания -->
+    <TextView
+        android:id="@+id/tvObjectDescription"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Описание"
+        android:textSize="14sp"
+        android:textColor="#9E9E9E"
+        android:layout_marginTop="4dp"
+        android:visibility="gone"/>
+
     <TextView
         android:id="@+id/tvObjectCreatedAt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Добавлен: 01.01.2023"
+        android:text="Добавлен: 01.01.2023 10:00"
         android:textSize="12sp"
-        android:textColor="#81C784"
-        android:layout_marginBottom="16dp"/>
-
-    <!-- Кнопки действий -->
-    <LinearLayout
-        android:id="@+id/layoutObjectActions"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="end">
-
-        <Button
-            android:id="@+id/btnEditObject"
-            android:layout_width="0dp"
-            android:layout_height="40dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/button_outline_green"
-            android:text="✏️ Редактировать"
-            android:textColor="#2E7D32"
-            android:textSize="14sp"
-            android:stateListAnimator="@null"/>
-
-        <Button
-            android:id="@+id/btnDeleteObject"
-            android:layout_width="0dp"
-            android:layout_height="40dp"
-            android:layout_weight="1"
-            android:background="@drawable/button_logout"
-            android:text="🗑️ Удалить"
-            android:textColor="#E53935"
-            android:textSize="14sp"
-            android:stateListAnimator="@null"/>
-
-    </LinearLayout>
+        android:textColor="#BDBDBD"
+        android:layout_marginTop="8dp"/>
 
 </LinearLayout>

@@ -158,7 +158,7 @@ class ShiftAdapter : RecyclerView.Adapter<ShiftAdapter.ViewHolder>() {
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val tvObjectName = itemView.findViewById<TextView>(R.id.tvObjectName)
-        private val tvDateTime = itemView.findViewById<TextView>(R.id.tvDateTime)
+        private val tvDateTime = itemView.findViewById<TextView>(R.id.tvStartEnd)
         private val tvStatus = itemView.findViewById<TextView>(R.id.tvStatus)
 
         fun bind(shift: Shift) {

@@ -30,10 +30,13 @@
         app:layout_behavior="@string/appbar_scrolling_view_behavior"
         android:padding="16dp">
 
+        <!-- ЕДИНСТВЕННЫЙ дочерний элемент NestedScrollView -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
+
+
 
             <!-- Заголовок -->
             <LinearLayout
@@ -58,6 +61,62 @@
                     android:textColor="#66BB6A"
                     android:layout_marginTop="4dp"/>
             </LinearLayout>
+
+            <!-- 🔍 Панель поиска и фильтров -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Поиск"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    app:endIconMode="clear_text">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etSearch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLines="1" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSort"
+                    style="@style/Widget.Material3.Button.IconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:icon="@android:drawable/ic_menu_sort_by_size"
+                    app:iconTint="#4CAF50" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFilter"
+                    style="@style/Widget.Material3.Button.IconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:icon="@android:drawable/ic_menu_manage"
+                    app:iconTint="#4CAF50" />
+
+            </LinearLayout>
+            <!-- Кнопка Добавить (для админа/менеджера) -->
+            <Button
+                android:id="@+id/btnAddObject"
+                android:layout_width="match_parent"
+                android:layout_height="76dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp"
+                android:gravity="center"
+                android:text="Добавить объект охраны"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:background="@drawable/button_add_user_background"
+                android:drawableStart="@drawable/ic_add"
+                android:drawablePadding="16dp" />
 
             <!-- Список объектов -->
             <androidx.recyclerview.widget.RecyclerView
@@ -111,22 +170,8 @@
                 android:indeterminateTint="#4CAF50"
                 android:visibility="gone"/>
 
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+        </LinearLayout> <!-- Закрытие единственного дочернего элемента -->
 
-    <!-- Кнопка добавления (только для админа/менеджера) -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAddObject"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:contentDescription="Добавить объект"
-        app:backgroundTint="#4CAF50"
-        app:tint="#FFFFFF"
-        app:srcCompat="@drawable/ic_add"
-        app:layout_anchor="@id/toolbar"
-        app:layout_anchorGravity="bottom|right|end"
-        android:elevation="8dp"
-        android:visibility="gone"/>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

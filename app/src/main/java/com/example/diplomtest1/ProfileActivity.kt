@@ -229,13 +229,21 @@ class ProfileActivity : AppCompatActivity() {
                 binding.cardAdmin.visibility = View.GONE
 
                 binding.btnEmployees.setOnClickListener {
-                    startActivity(Intent(this, EmployeesListActivity::class.java))
+                    val intent = Intent(this, EmployeesListActivity::class.java).apply {
+                        putExtra("role_id", data.roleId)
+                    }
+                    startActivity(intent)
                 }
                 binding.btnObjects.setOnClickListener {
-                    startActivity(Intent(this, ObjectsListActivity::class.java))
+                    val intent = Intent(this, ObjectsListActivity::class.java)
+                    intent.putExtra("role_id", data.roleId) // 🔥 ОБЯЗАТЕЛЬНО!
+                    startActivity(intent)
                 }
+                // Для менеджера
                 binding.btnShifts.setOnClickListener {
-                    startActivity(Intent(this, ShiftsListActivity::class.java))
+                    startActivity(Intent(this, ChangesListActivity::class.java).apply {
+                        putExtra("role_id", data.roleId)
+                    })
                 }
             }
             1 -> { // АДМИНИСТРАТОР
@@ -244,19 +252,40 @@ class ProfileActivity : AppCompatActivity() {
                 binding.cardAdmin.visibility = View.VISIBLE
 
                 binding.btnUsers.setOnClickListener {
-                    startActivity(Intent(this, UsersListActivity::class.java))
+                    val intent = Intent(this, UsersListActivity::class.java).apply {
+                        putExtra("role_id", data.roleId)
+                    }
+                    startActivity(intent)
                 }
+
+                // ИЗМЕНЕНИЕ: меняем "Типы выплат" на "Выплаты"
                 binding.btnPaymentTypes.setOnClickListener {
-                    startActivity(Intent(this, PaymentTypesActivity::class.java))
+                    // Вместо PaymentTypesActivity теперь открываем PaymentsListActivity
+                    startActivity(Intent(this, PaymentsListActivity::class.java).apply {
+                        putExtra("role_id", data.roleId)
+                    })
                 }
+
+                // Добавляем кнопку для типов выплат (если нужна отдельная)
+                // Если хотите сохранить доступ к типам выплат, создайте отдельную кнопку
+                // Например: binding.btnPaymentTypesList.setOnClickListener { ... }
+
                 binding.btnEmployeesAdmin.setOnClickListener {
-                    startActivity(Intent(this, EmployeesListActivity::class.java))
+                    val intent = Intent(this, EmployeesListActivity::class.java).apply {
+                        putExtra("role_id", data.roleId)
+                    }
+                    startActivity(intent)
                 }
                 binding.btnObjectsAdmin.setOnClickListener {
-                    startActivity(Intent(this, ObjectsListActivity::class.java))
+                    val intent = Intent(this, ObjectsListActivity::class.java)
+                    intent.putExtra("role_id", data.roleId) // 🔥 ОБЯЗАТЕЛЬНО!
+                    startActivity(intent)
                 }
+                // Для админа
                 binding.btnShiftsAdmin.setOnClickListener {
-                    startActivity(Intent(this, ShiftsListActivity::class.java))
+                    startActivity(Intent(this, ChangesListActivity::class.java).apply {
+                        putExtra("role_id", data.roleId)
+                    })
                 }
             }
         }
