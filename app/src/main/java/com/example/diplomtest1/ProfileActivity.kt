@@ -236,10 +236,9 @@ class ProfileActivity : AppCompatActivity() {
                 }
                 binding.btnObjects.setOnClickListener {
                     val intent = Intent(this, ObjectsListActivity::class.java)
-                    intent.putExtra("role_id", data.roleId) // 🔥 ОБЯЗАТЕЛЬНО!
+                    intent.putExtra("role_id", data.roleId)
                     startActivity(intent)
                 }
-                // Для менеджера
                 binding.btnShifts.setOnClickListener {
                     startActivity(Intent(this, ChangesListActivity::class.java).apply {
                         putExtra("role_id", data.roleId)
@@ -258,17 +257,20 @@ class ProfileActivity : AppCompatActivity() {
                     startActivity(intent)
                 }
 
-                // ИЗМЕНЕНИЕ: меняем "Типы выплат" на "Выплаты"
+                // КНОПКА ДАШБОАРДА - ДОБАВЬ ЗДЕСЬ
+                binding.btnDashboard.setOnClickListener {
+                    val intent = Intent(this, DashboardActivity::class.java).apply {
+                        putExtra("user_id", data.userId)
+                        putExtra("role_id", data.roleId)
+                    }
+                    startActivity(intent)
+                }
+
                 binding.btnPaymentTypes.setOnClickListener {
-                    // Вместо PaymentTypesActivity теперь открываем PaymentsListActivity
                     startActivity(Intent(this, PaymentsListActivity::class.java).apply {
                         putExtra("role_id", data.roleId)
                     })
                 }
-
-                // Добавляем кнопку для типов выплат (если нужна отдельная)
-                // Если хотите сохранить доступ к типам выплат, создайте отдельную кнопку
-                // Например: binding.btnPaymentTypesList.setOnClickListener { ... }
 
                 binding.btnEmployeesAdmin.setOnClickListener {
                     val intent = Intent(this, EmployeesListActivity::class.java).apply {
@@ -278,10 +280,9 @@ class ProfileActivity : AppCompatActivity() {
                 }
                 binding.btnObjectsAdmin.setOnClickListener {
                     val intent = Intent(this, ObjectsListActivity::class.java)
-                    intent.putExtra("role_id", data.roleId) // 🔥 ОБЯЗАТЕЛЬНО!
+                    intent.putExtra("role_id", data.roleId)
                     startActivity(intent)
                 }
-                // Для админа
                 binding.btnShiftsAdmin.setOnClickListener {
                     startActivity(Intent(this, ChangesListActivity::class.java).apply {
                         putExtra("role_id", data.roleId)

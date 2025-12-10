@@ -3,21 +3,22 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
+    android:layout_marginBottom="12dp"
     android:padding="12dp"
-    android:layout_marginBottom="8dp"
     android:background="?attr/selectableItemBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginBottom="8dp">
+        android:layout_marginBottom="4dp">
 
         <TextView
             android:id="@+id/tvTypeName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:text="Тип платежа"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#2E7D32" />
@@ -26,9 +27,10 @@
             android:id="@+id/tvAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="0 ₽"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#673AB7" />
+            android:textColor="#2E7D32" />
 
     </LinearLayout>
 
@@ -43,6 +45,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:text="0 платежей"
             android:textSize="14sp"
             android:textColor="#757575" />
 
@@ -50,19 +53,21 @@
             android:id="@+id/tvPercentage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="0%"
             android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="#4CAF50" />
+            android:textColor="#757575"
+            android:textStyle="bold" />
 
     </LinearLayout>
 
+    <!-- Полоска процента -->
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="4dp"
-        android:max="100"
+        android:layout_height="8dp"
         android:progress="0"
+        android:max="100"
         android:progressTint="#4CAF50"
         android:progressBackgroundTint="#E0E0E0" />
 
