@@ -288,6 +288,14 @@ class ProfileActivity : AppCompatActivity() {
                         putExtra("role_id", data.roleId)
                     })
                 }
+
+                // В секции админа/менеджера добавь:
+                binding.btnChats.setOnClickListener {
+                    val intent = Intent(this, ChatListActivity::class.java).apply {
+                        putExtra("user_id", data.userId)
+                    }
+                    startActivity(intent)
+                }
             }
         }
     }

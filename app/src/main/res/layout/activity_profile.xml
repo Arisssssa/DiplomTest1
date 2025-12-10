@@ -399,7 +399,20 @@
                 android:text="Круговая диаграмма"
                 android:textColor="#FFFFFF" />
 
-
+            <!-- Кнопка Дашборда -->
+            <Button
+                android:id="@+id/btnChats"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:backgroundTint="#4CAF50"
+                android:background="@drawable/button_green_dark"
+                android:drawablePadding="8dp"
+                android:textSize="16sp"
+                android:textStyle="normal"
+                android:stateListAnimator="@null"
+                android:layout_marginBottom="8dp"
+                android:text="Чаты"
+                android:textColor="#FFFFFF" />
             <!-- Наряды для админа -->
             <Button
                 android:id="@+id/btnShiftsAdmin"

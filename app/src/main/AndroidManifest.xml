@@ -82,6 +82,16 @@
         <activity android:name=".DashboardActivity" />
         <activity android:name=".ShiftsListActivity" android:exported="false" />
         <activity android:name=".PaymentsListActivity" android:exported="false" />
+
+
+
+        <activity
+            android:name=".ChatListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false"
+            tools:ignore="MissingClass" />
     </application>
 
 </manifest>
