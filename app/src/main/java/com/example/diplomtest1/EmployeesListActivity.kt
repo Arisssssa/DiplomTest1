@@ -51,12 +51,12 @@ class EmployeesListActivity : AppCompatActivity() {
     private val employeesList = mutableListOf<Employee>()
     private var userRoleId = 0 // 1-админ, 2-менеджер, 3-охранник
 
-    // 🔍 Сортировка и фильтрация
+    //сорт и фильтр
     private var currentSortOrder = SortOrder.BY_NAME_ASC
     private var currentFilter: FilterOption = FilterOption.ALL
     private var fullEmployeeList = mutableListOf<Employee>()
 
-    // Статусы из ENUM в базе данных
+    //статусы енм в бд
     private val statusOptions = listOf("работает", "уволен", "в отпуске")
 
     enum class SortOrder {
@@ -67,9 +67,9 @@ class EmployeesListActivity : AppCompatActivity() {
 
     enum class FilterOption {
         ALL,
-        EMPLOYED,   // "работает"
-        FIRED,      // "уволен"
-        VACATION    // "в отпуске"
+        EMPLOYED,   // работает
+        FIRED,      // уыол
+        VACATION    //отпуск
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -232,7 +232,7 @@ class EmployeesListActivity : AppCompatActivity() {
     private fun applyFiltersAndSort() {
         var filtered = fullEmployeeList.toMutableList()
 
-        // 🔍 Поиск по всем полям
+        //поиск
         val query = binding.etSearch.text.toString().lowercase().trim()
         if (query.isNotEmpty()) {
             filtered = filtered.filter { emp ->
@@ -249,8 +249,7 @@ class EmployeesListActivity : AppCompatActivity() {
                 ).any { it.lowercase().contains(query) }
             }.toMutableList()
         }
-
-        // 🗂 Фильтр по статусу
+//фильтр
         filtered = when (currentFilter) {
             FilterOption.ALL -> filtered
             FilterOption.EMPLOYED -> filtered.filter { emp ->
@@ -264,8 +263,8 @@ class EmployeesListActivity : AppCompatActivity() {
             }.toMutableList()
         }
 
-        // 🔀 Сортировка
-        filtered.sortWith(
+//сорт
+filtered.sortWith(
             when (currentSortOrder) {
                 SortOrder.BY_NAME_ASC -> compareBy(
                     { it.lastName.lowercase() },
@@ -282,8 +281,8 @@ class EmployeesListActivity : AppCompatActivity() {
             }
         )
 
-        // 🖥 Обновление адаптера
-        employeesList.clear()
+//обнова адаптера
+employeesList.clear()
         employeesList.addAll(filtered)
         employeesAdapter.notifyDataSetChanged()
         updateEmptyState()
@@ -299,8 +298,7 @@ class EmployeesListActivity : AppCompatActivity() {
         }
     }
 
-    // =============== ВАЛИДАЦИЯ ===============
-
+//валидация
     private fun validateFirstName(firstName: String): Boolean {
         return firstName.isNotBlank() && firstName.matches(Regex("[А-Яа-яЁё\\s-]+")) && firstName.length in 2..50
     }
@@ -321,12 +319,12 @@ class EmployeesListActivity : AppCompatActivity() {
             sdf.isLenient = false
             val date = sdf.parse(birthDate)
 
-            // Проверка что дата не в будущем
+            //  дата не в будущем
             val now = Calendar.getInstance()
             val birth = Calendar.getInstance()
             birth.time = date
 
-            // Проверка что возраст от 18 до 100 лет
+            //возраст от 18 до 100 лет
             val age = now.get(Calendar.YEAR) - birth.get(Calendar.YEAR)
             age in 18..100 && date.before(now.time)
         } catch (e: ParseException) {
@@ -362,8 +360,7 @@ class EmployeesListActivity : AppCompatActivity() {
         return status in statusOptions
     }
 
-    // =============== Dialogs ===============
-
+//диалог
     @SuppressLint("MissingInflatedId")
     private fun showAddEmployeeDialog() {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_add_edit_employee, null)
@@ -378,8 +375,7 @@ class EmployeesListActivity : AppCompatActivity() {
         val etSnils = dialogView.findViewById<EditText>(R.id.etSnils)
         val etInn = dialogView.findViewById<EditText>(R.id.etInn)
         val spStatus = dialogView.findViewById<Spinner>(R.id.spStatus) // Важно!
-
-        // Настройка выпадающего списка для статуса
+//выпад список
         val statusAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, statusOptions)
         statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spStatus.adapter = statusAdapter
@@ -398,9 +394,9 @@ class EmployeesListActivity : AppCompatActivity() {
                 val phone = etPhone.text.toString().trim()
                 val snils = etSnils.text.toString().trim()
                 val inn = etInn.text.toString().trim()
-                val status = spStatus.selectedItem.toString() // Получаем статус из Spinner
+                val status = spStatus.selectedItem.toString() //лучаем статус из спинер
 
-                // ... валидация ...
+                //  валидация
 
                 addEmployee(
                     firstName, lastName,
@@ -411,7 +407,7 @@ class EmployeesListActivity : AppCompatActivity() {
                     if (phone.isNotBlank()) phone else null,
                     if (snils.isNotBlank()) snils else null,
                     if (inn.isNotBlank()) inn else null,
-                    status // Используем статус из Spinner
+                    status // юз статус из спинера
                 )
                 dialog.dismiss()
             }
@@ -434,14 +430,12 @@ class EmployeesListActivity : AppCompatActivity() {
         val etPhone = dialogView.findViewById<EditText>(R.id.etPhone)
         val etSnils = dialogView.findViewById<EditText>(R.id.etSnils)
         val etInn = dialogView.findViewById<EditText>(R.id.etInn)
-        val spStatus = dialogView.findViewById<Spinner>(R.id.spStatus) // Важно: используйте Spinner!
+        val spStatus = dialogView.findViewById<Spinner>(R.id.spStatus)
 
-        // Настройка выпадающего списка для статуса
         val statusAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, statusOptions)
         statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spStatus.adapter = statusAdapter
 
-        // Заполнение полей данными сотрудника
         etFirstName.setText(employeeItem.firstName)
         etLastName.setText(employeeItem.lastName)
         etMiddleName.setText(employeeItem.middleName ?: "")
@@ -452,7 +446,6 @@ class EmployeesListActivity : AppCompatActivity() {
         etSnils.setText(employeeItem.snils ?: "")
         etInn.setText(employeeItem.inn ?: "")
 
-        // Установка текущего статуса в спиннере - исправленная версия
         val currentStatus = employeeItem.status ?: "работает"
         val position = statusOptions.indexOfFirst { it.equals(currentStatus, ignoreCase = true) }
         spStatus.setSelection(if (position >= 0) position else 0)
@@ -470,7 +463,7 @@ class EmployeesListActivity : AppCompatActivity() {
                 val phone = etPhone.text.toString().trim()
                 val snils = etSnils.text.toString().trim()
                 val inn = etInn.text.toString().trim()
-                val status = spStatus.selectedItem.toString() // Получаем выбранный статус из Spinner
+                val status = spStatus.selectedItem.toString()
 
                 // ВАЛИДАЦИЯ
                 val errors = mutableListOf<String>()
@@ -483,7 +476,6 @@ class EmployeesListActivity : AppCompatActivity() {
                     errors.add("Фамилия должна содержать только русские буквы (2-50 символов)")
                 }
 
-                // ... остальная валидация ...
 
                 if (errors.isNotEmpty()) {
                     val errorMessage = errors.joinToString("\n")
@@ -505,7 +497,7 @@ class EmployeesListActivity : AppCompatActivity() {
                     if (phone.isNotBlank()) phone else null,
                     if (snils.isNotBlank()) snils else null,
                     if (inn.isNotBlank()) inn else null,
-                    status // Используем статус из Spinner
+                    status
                 )
                 dialog.dismiss()
             }
@@ -541,7 +533,6 @@ class EmployeesListActivity : AppCompatActivity() {
             .show()
     }
 
-    // =============== CRUD ===============
 
     private fun addEmployee(
         firstName: String,

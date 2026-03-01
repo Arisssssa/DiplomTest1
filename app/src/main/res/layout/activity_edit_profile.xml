@@ -1,64 +1,364 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp">
+    android:background="#0A1428"
+    android:padding="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="#0A1428">
 
-        <EditText
-            android:id="@+id/etEditLogin"
+        <!-- Заголовок формы -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Логин" />
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_marginBottom="32dp">
 
-        <EditText
-            android:id="@+id/etEditEmail"
+            <TextView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="⚙️"
+                android:textSize="32sp"
+                android:gravity="center"
+                android:background="#1A2642"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Редактирование"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ИЗМЕНЕНИЕ ДАННЫХ ПОЛЬЗОВАТЕЛЯ"
+                android:textSize="11sp"
+                android:textColor="#2196F3"
+                android:letterSpacing="0.8" />
+        </LinearLayout>
+
+        <!-- Логин -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Email"
-            android:inputType="textEmailAddress"
-            android:layout_marginTop="8dp" />
+            android:text="ЛОГИН"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
 
-        <EditText
-            android:id="@+id/etEditPhone"
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Телефон"
-            android:inputType="phone"
-            android:layout_marginTop="8dp"/>
+            android:layout_marginBottom="16dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_dialog_info"
+            app:startIconTint="#8F9BB3"
+            app:hintTextColor="#2196F3">
 
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditLogin"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Введите логин"
+                android:inputType="text"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
 
-        <EditText
-            android:id="@+id/etEditFirstName"
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Email -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Имя"
-            android:layout_marginTop="8dp" />
+            android:text="EMAIL"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
 
-        <EditText
-            android:id="@+id/etEditLastName"
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Фамилия"
-            android:layout_marginTop="8dp" />
+            android:layout_marginBottom="16dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_dialog_email"
+            app:startIconTint="#8F9BB3"
+            app:hintTextColor="#2196F3">
 
-        <EditText
-            android:id="@+id/etEditMiddleName"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditEmail"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="example@garrison.ru"
+                android:inputType="textEmailAddress"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Телефон -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Отчество"
-            android:layout_marginTop="8dp" />
+            android:text="ТЕЛЕФОН"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
 
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_call"
+            app:startIconTint="#8F9BB3"
+            app:hintTextColor="#2196F3">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditPhone"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="+7 (XXX) XXX-XX-XX"
+                android:inputType="phone"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Разделитель -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginVertical="16dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ЛИЧНЫЕ ДАННЫЕ"
+                android:textSize="11sp"
+                android:textColor="#2196F3"
+                android:paddingHorizontal="16dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+        </LinearLayout>
+
+        <!-- Имя -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ИМЯ"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3"
+            app:hintTextColor="#2196F3">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditFirstName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Введите имя"
+                android:inputType="textPersonName"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Фамилия -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ФАМИЛИЯ"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3"
+            app:hintTextColor="#2196F3">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditLastName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Введите фамилию"
+                android:inputType="textPersonName"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Отчество -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ОТЧЕСТВО"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3"
+            app:hintTextColor="#2196F3">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditMiddleName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Введите отчество (необязательно)"
+                android:inputType="textPersonName"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Кнопка сохранения -->
         <Button
             android:id="@+id/btnSaveChanges"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
             android:text="Сохранить изменения"
-            android:layout_marginTop="24dp" />
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#2196F3"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Кнопка отмены (опционально) -->
+        <Button
+            android:id="@+id/btnCancel"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Отмена"
+            android:textColor="#8F9BB3"
+            android:textSize="14sp"
+            android:backgroundTint="#1A2642"
+            android:stateListAnimator="@null"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Версия -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Горнизон · Редактирование v1.0.0"
+            android:textSize="11sp"
+            android:textColor="#3A4A6F"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp" />
 
     </LinearLayout>
+
 </ScrollView>

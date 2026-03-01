@@ -4,23 +4,24 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FDF8">
+    android:background="#0A1428">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
-        android:elevation="4dp">
+        android:background="#1A2642"
+        android:elevation="0dp">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#FFFFFF"
+            android:background="#1A2642"
             app:title="Платежи"
-            app:titleTextColor="#2E7D32"
-            app:navigationIcon="@drawable/ic_arrow_right"
-            app:navigationIconTint="#2E7D32"/>
+            app:titleTextColor="#FFFFFF"
+            app:titleCentered="true"
+            app:navigationIconTint="#FFFFFF"
+            app:elevation="0dp"/>
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -28,34 +29,124 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="16dp"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:padding="20dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:background="#0A1428">
 
-        <!-- Заголовок -->
+        <!-- Заголовок и финансовая сводка -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="16dp">
+            android:layout_marginBottom="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Платежи"
+                android:text="Финансы"
                 android:textSize="26sp"
                 android:textStyle="bold"
-                android:textColor="#2E7D32"/>
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"/>
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Карточка с общей суммой -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Список всех платежей"
-                android:textSize="14sp"
-                android:textColor="#66BB6A"
-                android:layout_marginTop="4dp"/>
+                android:background="#1A2642"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ОБЩАЯ СУММА"
+                    android:textSize="11sp"
+                    android:textColor="#8F9BB3"
+                    android:letterSpacing="0.8"
+                    android:layout_marginBottom="4dp"/>
+
+                <TextView
+                    android:id="@+id/tvTotalAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2,456,800 ₽"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:textColor="#4FC3FF"
+                    android:layout_marginBottom="4dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="за последние 30 дней"
+                    android:textSize="12sp"
+                    android:textColor="#8F9BB3"/>
+            </LinearLayout>
+
+            <!-- Статистика платежей -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="#1A2642"
+                    android:padding="12dp"
+                    android:layout_marginEnd="6dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Всего"
+                        android:textSize="11sp"
+                        android:textColor="#8F9BB3"/>
+
+                    <TextView
+                        android:id="@+id/tvTotalPayments"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="284"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="#1A2642"
+                    android:padding="12dp"
+                    android:layout_marginStart="6dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Средний"
+                        android:textSize="11sp"
+                        android:textColor="#8F9BB3"/>
+
+                    <TextView
+                        android:id="@+id/tvAvgPayment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="8,650 ₽"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#2196F3"/>
+                </LinearLayout>
+
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- 🔍 Панель поиска и управления -->
+        <!-- Панель поиска и управления -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -67,16 +158,28 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="Поиск"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                app:endIconMode="clear_text">
+                android:layout_marginEnd="12dp"
+                android:hint="Поиск по сотруднику или дате"
+                app:boxBackgroundColor="#1A2642"
+                app:boxStrokeColor="#2A3A66"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxCornerRadiusTopEnd="8dp"
+                app:boxCornerRadiusTopStart="8dp"
+                app:boxCornerRadiusBottomEnd="8dp"
+                app:boxCornerRadiusBottomStart="8dp"
+                app:endIconMode="clear_text"
+                app:hintTextColor="#2196F3">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etSearch"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:inputType="text"
-                    android:maxLines="1" />
+                    android:maxLines="1"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#8F9BB3"
+                    android:textSize="14sp" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -85,52 +188,87 @@
                 android:id="@+id/btnSort"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="#1A2642"
                 app:icon="@android:drawable/ic_menu_sort_by_size"
-                app:iconTint="#FFFFFF"
-                app:backgroundTint="#4CAF50"
-                app:cornerRadius="24dp"
-                android:contentDescription="Сортировка" />
+                app:iconTint="#8F9BB3"
+                app:cornerRadius="8dp"
+                app:strokeColor="#2A3A66"
+                app:strokeWidth="1dp" />
 
             <!-- Кнопка фильтра -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnFilter"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:layout_marginStart="8dp"
+                android:backgroundTint="#1A2642"
                 app:icon="@android:drawable/ic_menu_manage"
-                app:iconTint="#FFFFFF"
-                app:backgroundTint="#4CAF50"
-                app:cornerRadius="24dp"
-                android:contentDescription="Фильтр" />
+                app:iconTint="#8F9BB3"
+                app:cornerRadius="8dp"
+                app:strokeColor="#2A3A66"
+                app:strokeWidth="1dp" />
 
         </LinearLayout>
 
         <!-- Кнопка Добавить (для админа/менеджера) -->
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddPayment"
             android:layout_width="match_parent"
-            android:layout_height="57dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="24dp"
-            android:gravity="center"
-            android:text="Добавить платеж"
+            android:layout_height="56dp"
+            android:layout_marginBottom="20dp"
+            android:text="+ Добавить платеж"
             android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:background="@drawable/button_add_user_background"
-            android:drawableStart="@drawable/ic_add"
-            android:drawablePadding="16dp"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp" />
+            android:textSize="15sp"
+            android:textStyle="normal"
+            android:backgroundTint="#2196F3"
+            app:cornerRadius="8dp"
+            app:icon="@android:drawable/ic_input_add"
+            app:iconGravity="textStart"
+            app:iconTint="#FFFFFF" />
+
+        <!-- Поле фильтра по дате (ДОБАВЛЕНО ДЛЯ СОВМЕСТИМОСТИ) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:endIconTint="#8F9BB3"
+            app:startIconDrawable="@android:drawable/ic_menu_today"
+            app:startIconTint="#8F9BB3"
+         >
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etDateFilter"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="дд.мм.гггг"
+                android:inputType="date"
+                android:focusable="false"
+                android:clickable="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Прогресс -->
         <ProgressBar
             android:id="@+id/progressBar"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_gravity="center"
             android:layout_marginTop="24dp"
-            android:indeterminateTint="#4CAF50"
+            android:indeterminateTint="#2196F3"
             android:visibility="gone"/>
 
         <!-- Список или пусто -->
@@ -138,37 +276,42 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="8dp">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewPayments"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingBottom="8dp" />
+                android:paddingBottom="16dp" />
 
+            <!-- Состояние пустого списка -->
             <LinearLayout
                 android:id="@+id/emptyState"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:visibility="gone">
+                android:visibility="gone"
+                android:padding="32dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
                     android:text="💰"
                     android:textSize="48sp"
+                    android:gravity="center"
+                    android:background="#1A2642"
+                    android:padding="16dp"
                     android:layout_marginBottom="16dp"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Нет платежей"
-                    android:textSize="18sp"
+                    android:textSize="20sp"
                     android:textStyle="bold"
-                    android:textColor="#757575"
+                    android:textColor="#FFFFFF"
                     android:layout_marginBottom="8dp"/>
 
                 <TextView
@@ -176,11 +319,22 @@
                     android:layout_height="wrap_content"
                     android:text="Добавьте первый платеж"
                     android:textSize="14sp"
-                    android:textColor="#9E9E9E"
+                    android:textColor="#8F9BB3"
                     android:gravity="center"/>
             </LinearLayout>
 
         </FrameLayout>
+
+        <!-- Версия -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Горнизон · Финансы v1.0.0"
+            android:textSize="11sp"
+            android:textColor="#3A4A6F"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
 
     </LinearLayout>
 

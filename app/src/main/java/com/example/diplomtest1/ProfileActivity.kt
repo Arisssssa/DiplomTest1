@@ -96,7 +96,6 @@ class ProfileActivity : AppCompatActivity() {
                     return@launch
                 }
 
-                // Получаем ВСЕ данные из employees
                 val empStmt = conn.prepareStatement("""
                     SELECT first_name, last_name, middle_name, 
                            birth_date, passport_series, address, 
@@ -116,7 +115,7 @@ class ProfileActivity : AppCompatActivity() {
                     }
                     val passportSeries = empRs.getString("passport_series")
                     val address = empRs.getString("address")
-                    val phoneFromEmp = empRs.getString("phone") // ← из employees (может отличаться от users.phone)
+                    val phoneFromEmp = empRs.getString("phone")
                     val snils = empRs.getString("snils")
                     val inn = empRs.getString("inn")
                     val status = empRs.getString("status")
@@ -142,8 +141,6 @@ class ProfileActivity : AppCompatActivity() {
 
                         updateProfileUI()
                         setupButtons()
-
-                        // ОБНОВЛЯЕМ ДИАЛОГ, ЕСЛИ ОН ОТКРЫТ
                         updateFullProfileDialog()
                     }
                 } else {
@@ -189,7 +186,6 @@ class ProfileActivity : AppCompatActivity() {
     private fun setupButtons() {
         val data = currentProfileData ?: return
 
-        // Кнопка редактирования профиля
         binding.btnEditProfile.setOnClickListener {
             val intent = Intent(this, EditProfileActivity::class.java).apply {
                 putExtra("user_id", data.userId)
@@ -353,9 +349,7 @@ class ProfileActivity : AppCompatActivity() {
         currentFullProfileDialog?.show()
     }
 
-    /**
-     * Обновляет данные в диалоге полной информации
-     */
+
     private fun updateDialogViews(dialogView: View, data: ProfileData) {
         dialogView.findViewById<android.widget.TextView>(R.id.tvFullNameDialog).text =
             "${data.lastName} ${data.firstName} ${data.middleName}"
@@ -379,9 +373,7 @@ class ProfileActivity : AppCompatActivity() {
             "Статус: ${data.status ?: "Не указан"}"
     }
 
-    /**
-     * Обновляет открытый диалог новыми данными
-     */
+
     private fun updateFullProfileDialog() {
         val data = currentProfileData ?: return
         val dialog = currentFullProfileDialog ?: return
@@ -396,7 +388,6 @@ class ProfileActivity : AppCompatActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if ((requestCode == 1001 || requestCode == 1002) && resultCode == RESULT_OK) {
-            // Перезагружаем данные после редактирования
             val originalData = currentProfileData ?: return
             loadEmployeeData(
                 userId = originalData.userId,
@@ -410,7 +401,6 @@ class ProfileActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        // Закрываем диалог при уничтожении активити
         currentFullProfileDialog?.dismiss()
         currentFullProfileDialog = null
     }

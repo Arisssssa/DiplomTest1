@@ -34,8 +34,7 @@ class EmployeesAdapter(
         holder.tvEmployeePhone.text = item.phone ?: "Без телефона"
         holder.tvEmployeeStatus.text = item.status ?: "Не указано"
 
-        // Временная дата создания — если нет поля created_at в таблице, можно убрать
-        // Если есть — используй как в ObjectsListActivity
+
         holder.tvEmployeeCreatedAt.text = "Добавлен: ${item.birthDate ?: "не указано"}"
 
         holder.cardView.setOnClickListener {

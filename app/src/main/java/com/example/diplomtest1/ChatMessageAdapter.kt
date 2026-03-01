@@ -1,5 +1,5 @@
 package com.example.diplomtest1
-
+//СООБЩЕНИЯ
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -30,7 +30,7 @@ class ChatMessageAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val message = messages[position]
 
-        // Отображаем имя отправителя только если это не наше сообщение
+        // ПОКАЗ ИМЯ СОО ЕСЛИ ЭТО НЕ НАШЕС ОО
         if (message.userId != currentUserId) {
             holder.tvSender.visibility = View.VISIBLE
             holder.tvSender.text = message.userName ?: "Неизвестный"
@@ -41,7 +41,7 @@ class ChatMessageAdapter(
         holder.tvMessage.text = message.message
         holder.tvTime.text = dateFormat.format(message.createdAt)
 
-        // Разный цвет для своих/чужих сообщений
+        // РАЗНЫЙ ЦВЕТ СООБЩЕНИЙ СВОИХ И ЧУЖИХ
         if (message.userId == currentUserId) {
             holder.tvMessage.setBackgroundColor(0xFFE3F2FD.toInt())
             holder.tvMessage.layoutParams = (holder.tvMessage.layoutParams as? ViewGroup.MarginLayoutParams)?.apply {

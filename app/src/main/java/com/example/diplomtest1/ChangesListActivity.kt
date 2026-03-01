@@ -1,4 +1,6 @@
 package com.example.diplomtest1
+//ГЛАВНЫЕ НАРЯДЫ
+
 
 import android.os.Bundle
 import android.text.Editable
@@ -27,12 +29,10 @@ class ChangesListActivity : AppCompatActivity() {
     private lateinit var changesAdapter: ChangeAdapter
     private val changesList = mutableListOf<Change>()
     private var userRoleId = 0 // 1-админ, 2-менеджер
-
     private var employeeList = mutableListOf<SpinnerItem>()
     private var objectList = mutableListOf<SpinnerItem>()
-
     private var currentSortOrder = SortOrder.BY_START_DATE_ASC
-    private var currentFilterStatus: String? = null // null = все, иначе фильтр
+    private var currentFilterStatus: String? = null // null = все ИЛИ ФИЛЬТР ИНАЧЕ БУДЕТ
 
     companion object {
         private val mysqlDateTimeFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
@@ -84,14 +84,14 @@ class ChangesListActivity : AppCompatActivity() {
         binding.recyclerViewChanges.layoutManager = LinearLayoutManager(this)
         binding.recyclerViewChanges.adapter = changesAdapter
     }
-
+//КНОПКА ДОБАВЛЕНИЯ
     private fun setupAddButton() {
         binding.btnAddChange.visibility = View.VISIBLE
         binding.btnAddChange.setOnClickListener {
             showAddChangeDialog()
         }
     }
-
+//ПОИСК И ФИЛЬТРЫ
     private fun setupSearchAndFilters() {
         binding.etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -140,7 +140,7 @@ class ChangesListActivity : AppCompatActivity() {
                 .show()
         }
     }
-
+//ГЛАВНЫЙ МЕТОД
     private fun loadChanges() {
         binding.progressBar.visibility = View.VISIBLE
 
@@ -218,10 +218,9 @@ class ChangesListActivity : AppCompatActivity() {
             }
         }
     }
-
+//ГЛАВНЫЙ СОРТ И ФИЛЬТР
     private fun applyFiltersAndSort() {
         var filtered = changesList.toMutableList()
-
         val query = binding.etSearch.text.toString().lowercase().trim()
         if (query.isNotEmpty()) {
             filtered = filtered.filter { change ->
@@ -232,11 +231,9 @@ class ChangesListActivity : AppCompatActivity() {
                         change.endDatetime.lowercase().contains(query)
             }.toMutableList()
         }
-
         if (currentFilterStatus != null) {
             filtered = filtered.filter { it.status == currentFilterStatus }.toMutableList()
         }
-
         filtered.sortWith(
             when (currentSortOrder) {
                 SortOrder.BY_START_DATE_ASC -> compareBy { parseDateTime(it.startDatetime) }
@@ -245,14 +242,13 @@ class ChangesListActivity : AppCompatActivity() {
                 SortOrder.BY_STATUS_ASC -> compareBy { it.status }
             }
         )
-
         changesAdapter.updateChanges(filtered)
         binding.emptyState.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
     }
-
+//НАСТРОЙКА ДАТЫ
     private fun parseDateTime(dateTimeStr: String): Date? {
         return try {
-            // Игнорируем "—"
+            // ИГНОР —
             if (dateTimeStr == "—") return null
             uiDateTimeFormat.parse(dateTimeStr)
         } catch (e: Exception) {
@@ -260,8 +256,7 @@ class ChangesListActivity : AppCompatActivity() {
         }
     }
 
-    // =============== ОСТАЛЬНОЙ КОД (без изменений) ===============
-
+//ЗАГРУЗКА РАБОТНИКОВ В КОМБОБОКС
     private fun loadEmployeesForSpinner() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -297,7 +292,7 @@ class ChangesListActivity : AppCompatActivity() {
             }
         }
     }
-
+//ЗАГРУЗКА ОБЪЕКТОВ В КОМБОБОКС
     private fun loadObjectsForSpinner() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -330,17 +325,15 @@ class ChangesListActivity : AppCompatActivity() {
             }
         }
     }
-
+//ПОКАЗАТЬ
     private fun showAddChangeDialog() {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_add_edit_change, null)
-
         val spinnerEmployee = dialogView.findViewById<Spinner>(R.id.spinnerEmployee)
         val spinnerObject = dialogView.findViewById<Spinner>(R.id.spinnerObject)
         val spinnerStatus = dialogView.findViewById<Spinner>(R.id.spinnerStatus)
         val etStart = dialogView.findViewById<android.widget.EditText>(R.id.etStartDatetime)
         val etEnd = dialogView.findViewById<android.widget.EditText>(R.id.etEndDatetime)
         val etNotes = dialogView.findViewById<android.widget.EditText>(R.id.etNotes)
-
         val empAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, employeeList).apply {
             setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         }
@@ -383,7 +376,7 @@ class ChangesListActivity : AppCompatActivity() {
             .setNegativeButton("Отмена", null)
             .show()
     }
-
+//ПОКАЗАТЬ РЕДАКТИРОВАНИЕ
     private fun showEditChangeDialog(change: Change) {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_add_edit_change, null)
 
@@ -463,7 +456,7 @@ class ChangesListActivity : AppCompatActivity() {
             .setNegativeButton("Отмена", null)
             .show()
     }
-
+//ПОКАЗАТЬ УАДЛЕНИЕ
     private fun showDeleteConfirm(change: Change) {
         AlertDialog.Builder(this)
             .setTitle("Удалить смену?")
@@ -475,7 +468,7 @@ class ChangesListActivity : AppCompatActivity() {
             .setNegativeButton("Отмена", null)
             .show()
     }
-
+//ДОБАВИТЬ
     private fun addChange(empId: Int, objId: Int, start: String, end: String, status: String, notes: String?) {
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -510,7 +503,7 @@ class ChangesListActivity : AppCompatActivity() {
             }
         }
     }
-
+//РЕДАКТИРОВАТЬ ИЛИ ОБНОВИТЬ
     private fun updateChange(id: Int, empId: Int, objId: Int, start: String, end: String, status: String, notes: String?) {
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -546,7 +539,7 @@ class ChangesListActivity : AppCompatActivity() {
             }
         }
     }
-
+//УДАЛИТЬ
     private fun deleteChange(id: Int) {
         CoroutineScope(Dispatchers.IO).launch {
             try {

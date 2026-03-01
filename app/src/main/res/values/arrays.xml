@@ -1,8 +1,8 @@
 <resources>
     <string-array name="shift_statuses">
-        <item>запланирован</item>      <!-- 14 символов ✅ -->
-        <item>активен</item>           <!-- 8 символов ✅ -->
-        <item>завершён</item>          <!-- 9 символов ✅ -->
-        <item>отменён</item>           <!-- 8 символов ✅ -->
+        <item>запланирован</item>      <!-- 14 символов -->
+        <item>активен</item>           <!-- 8 символов-->
+        <item>завершён</item>          <!-- 9 символов -->
+        <item>отменён</item>           <!-- 8 символов -->
     </string-array>
 </resources>

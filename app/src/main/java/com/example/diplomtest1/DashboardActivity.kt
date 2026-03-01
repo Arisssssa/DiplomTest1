@@ -1,5 +1,5 @@
 package com.example.diplomtest1
-
+//КРУГОВАЯ ДИАГРАММА + БИБЛИОТЕКА С ГИТА В ГРЭДЛ
 import android.graphics.Color
 import android.os.Bundle
 import android.widget.Toast
@@ -43,12 +43,6 @@ class DashboardActivity : AppCompatActivity() {
 
     private fun setupToolbar() {
         binding.toolbar.title = "Дашборд платежей"
-        // УБЕРИ ЭТУ СТРОКУ: setSupportActionBar(binding.toolbar)
-        // УБЕРИ ЭТИ ДВЕ СТРОКИ:
-        // supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        // supportActionBar?.setDisplayShowHomeEnabled(true)
-
-        // Вместо этого настрой кнопку назад в самом Toolbar
         binding.toolbar.setNavigationOnClickListener {
             finish()
         }
@@ -126,7 +120,7 @@ class DashboardActivity : AppCompatActivity() {
                 tempStats.add(PaymentStat(typeName, amount, count, 0f))
             }
 
-            // Рассчитываем проценты
+            // ПРОЦЕНТЫ ПОСЧИТАТЬ
             tempStats.forEach { stat ->
                 val percentage = if (totalAmount > 0) (stat.totalAmount / totalAmount * 100).toFloat() else 0f
                 paymentStats.add(PaymentStat(stat.typeName, stat.totalAmount, stat.count, percentage))

@@ -1,49 +1,210 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardPayment"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="?attr/selectableItemBackground">
+    android:padding="0dp"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/card_dark_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
 
-    <TextView
-        android:id="@+id/tvEmployeeFio"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="#2E7D32"/>
+    <!-- Верхний индикатор типа платежа -->
+    <View
+        android:id="@+id/viewPaymentTypeIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="#4FC3FF" />
 
-    <TextView
-        android:id="@+id/tvPaymentType"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="14sp"
-        android:textColor="#66BB6A"
-        android:layout_marginTop="4dp"/>
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#1A2642">
 
-    <TextView
-        android:id="@+id/tvAmount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="14sp"
-        android:textColor="#757575"
-        android:layout_marginTop="4dp"/>
+        <!-- Верхняя строка: сотрудник и сумма -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
 
-    <TextView
-        android:id="@+id/tvPaymentDate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="12sp"
-        android:textColor="#9E9E9E"
-        android:layout_marginTop="4dp"/>
+            <!-- Аватар сотрудника (инициалы) -->
+            <LinearLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/circle_blue_gradient"
+                android:gravity="center"
+                android:layout_marginEnd="12dp">
 
-    <TextView
-        android:id="@+id/tvDescription"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="12sp"
-        android:textColor="#BDBDBD"
-        android:layout_marginTop="4dp"/>
+                <TextView
+                    android:id="@+id/tvAvatarInitials"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ИИ"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"/>
+            </LinearLayout>
+
+            <!-- Информация о сотруднике -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvEmployeeFio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Иванов Иван Иванович"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:maxLines="1"
+                    android:ellipsize="end"/>
+
+                <TextView
+                    android:id="@+id/tvEmployeePosition"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Охранник"
+                    android:textSize="12sp"
+                    android:textColor="#8F9BB3"
+                    android:layout_marginTop="2dp"/>
+
+            </LinearLayout>
+
+            <!-- Сумма платежа -->
+            <TextView
+                android:id="@+id/tvAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="15,000 ₽"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#4FC3FF"
+                android:layout_gravity="center"/>
+
+        </LinearLayout>
+
+        <!-- Тип платежа -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="20dp"
+                android:layout_height="wrap_content"
+                android:text="📋"
+                android:textSize="14sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvPaymentType"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Оклад"
+                android:textSize="14sp"
+                android:textColor="#8F9BB3" />
+
+            <!-- Статус платежа (опционально) -->
+            <TextView
+                android:id="@+id/tvPaymentStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Выплачено"
+                android:textSize="11sp"
+                android:textColor="#4FC3FF"
+                android:background="#1E3A5F"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+        <!-- Дата платежа -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:layout_width="20dp"
+                android:layout_height="wrap_content"
+                android:text="📅"
+                android:textSize="14sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvPaymentDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="15.03.2024"
+                android:textSize="14sp"
+                android:textColor="#8F9BB3" />
+
+        </LinearLayout>
+
+        <!-- Разделитель (появляется если есть описание) -->
+        <View
+            android:id="@+id/dividerDescription"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#2A3A66"
+            android:layout_marginVertical="10dp"
+            android:visibility="gone"/>
+
+        <!-- Описание (показывается при наличии) -->
+        <LinearLayout
+            android:id="@+id/layoutDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="20dp"
+                android:layout_height="wrap_content"
+                android:text="📝"
+                android:textSize="12sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvDescription"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Заработная плата за март 2024"
+                android:textSize="12sp"
+                android:textColor="#5A6A8F"
+                android:maxLines="2"
+                android:ellipsize="end" />
+
+        </LinearLayout>
+
+        <!-- Дополнительная информация (ID платежа) -->
+        <TextView
+            android:id="@+id/tvPaymentId"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ID: PAY-12345"
+            android:textSize="10sp"
+            android:textColor="#3A4A6F"
+            android:layout_marginTop="8dp"
+            android:gravity="end"
+            android:visibility="gone"/>
+
+    </LinearLayout>
 
 </LinearLayout>

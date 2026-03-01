@@ -3,88 +3,101 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#F8FDF8">
+    android:background="#0A0F1F">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="32dp"
-        android:layout_marginTop="72dp"
-        android:layout_marginBottom="72dp">
+        android:layout_marginTop="48dp"
+        android:layout_marginBottom="48dp">
 
-        <!-- Логотип Горнизон -->
+        <!-- Логотип Горнизон - переработан -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:layout_marginBottom="48dp">
+            android:layout_marginBottom="56dp">
 
-            <!-- Кружок с буквой Г -->
+            <!-- Кружок с буквой Г - новый градиентный фон -->
             <LinearLayout
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:background="@drawable/garrison_circle_bg"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:background="@drawable/circle_gradient"
                 android:gravity="center"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="20dp"
+                android:elevation="8dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Г"
-                    android:textSize="36sp"
+                    android:textSize="42sp"
                     android:textStyle="bold"
                     android:textColor="#FFFFFF"
-                    android:letterSpacing="0.5"/>
+                    android:letterSpacing="0.5"
+                    android:shadowColor="#4A5A8F"
+                    android:shadowDx="3"
+                    android:shadowDy="3"
+                    android:shadowRadius="4"/>
             </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Горнизон"
-                android:textSize="28sp"
+                android:textSize="32sp"
                 android:textStyle="bold"
-                android:textColor="#2E7D32"
-                android:layout_marginBottom="8dp"/>
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="4dp"
+                android:letterSpacing="0.5"
+                android:shadowColor="#1E2A4A"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="3"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Система управления персоналом"
-                android:textSize="14sp"
-                android:textColor="#66BB6A"
-                android:alpha="0.9"/>
+                android:text="СИСТЕМА УПРАВЛЕНИЯ"
+                android:textSize="12sp"
+                android:textColor="#8F9BB3"
+                android:alpha="0.9"
+                android:letterSpacing="1.2"/>
         </LinearLayout>
 
-        <!-- Поле Логин -->
+        <!-- Поле Логин - обновленный стиль -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_marginBottom="20dp"
-            android:background="@drawable/edittext_background"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:background="@drawable/input_dark_bg"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="4dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Логин"
-                android:textSize="12sp"
-                android:textColor="#388E3C"
-                android:textStyle="bold"/>
+                android:text="ЛОГИН"
+                android:textSize="11sp"
+                android:textColor="#8F9BB3"
+                android:textStyle="bold"
+                android:letterSpacing="0.8"/>
 
             <EditText
                 android:id="@+id/etLogin"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:hint="Введите логин"
                 android:inputType="text"
                 android:background="@android:color/transparent"
-                android:textColor="#1B5E20"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#4A5A8F"
                 android:textSize="16sp"
                 android:textStyle="normal"
                 android:paddingTop="4dp"
@@ -93,53 +106,36 @@
                 android:singleLine="true"/>
         </LinearLayout>
 
-        <!-- Поле Пароль -->
+        <!-- Поле Пароль - обновленный стиль -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/edittext_background"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:layout_marginBottom="32dp"
+            android:background="@drawable/input_dark_bg"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="4dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Пароль"
-                    android:textSize="12sp"
-                    android:textColor="#388E3C"
-                    android:textStyle="bold"/>
-
-                <!-- Забыли пароль? -->
-                <TextView
-                    android:id="@+id/tvForgotPassword"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Забыли пароль?"
-                    android:textSize="12sp"
-                    android:textColor="#4CAF50"
-                    android:textStyle="normal"
-                    android:padding="4dp"/>
-            </LinearLayout>
+                android:text="ПАРОЛЬ"
+                android:textSize="11sp"
+                android:textColor="#8F9BB3"
+                android:textStyle="bold"
+                android:letterSpacing="0.8"/>
 
             <EditText
                 android:id="@+id/etPassword"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:hint="Введите пароль"
                 android:inputType="textPassword"
                 android:background="@android:color/transparent"
-                android:textColor="#1B5E20"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#4A5A8F"
                 android:textSize="16sp"
                 android:textStyle="normal"
                 android:paddingTop="4dp"
@@ -148,21 +144,21 @@
                 android:singleLine="true"/>
         </LinearLayout>
 
-        <!-- Кнопка Войти -->
+        <!-- Кнопка Войти - новый градиент -->
         <Button
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/button_green_gradient"
-            android:text="Войти в систему"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/button_blue_gradient"
+            android:text="Войти"
             android:textColor="#FFFFFF"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:stateListAnimator="@null"
             android:elevation="4dp"
-            android:letterSpacing="0.02"/>
+            android:letterSpacing="1.2"/>
 
         <!-- Разделитель -->
         <LinearLayout
@@ -170,13 +166,13 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center"
-            android:layout_marginVertical="24dp">
+            android:layout_marginVertical="16dp">
 
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1"
-                android:background="#C8E6C9"
+                android:background="#2A3650"
                 android:layout_marginEnd="16dp"/>
 
             <TextView
@@ -184,63 +180,73 @@
                 android:layout_height="wrap_content"
                 android:text="или"
                 android:textSize="14sp"
-                android:textColor="#66BB6A"
+                android:textColor="#8F9BB3"
                 android:paddingHorizontal="12dp"/>
 
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1"
-                android:background="#C8E6C9"
+                android:background="#2A3650"
                 android:layout_marginStart="16dp"/>
         </LinearLayout>
 
-        <!-- Кнопка Регистрация -->
+        <!-- Кнопка Регистрация - новый стиль -->
         <Button
             android:id="@+id/tvGoToRegister"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:background="@drawable/button_outline_green"
-            android:text="Зарегистрироваться"
-            android:textColor="#2E7D32"
-            android:textSize="16sp"
+            android:background="@drawable/button_outline_white"
+            android:text="Создать аккаунт"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
             android:textStyle="normal"
             android:stateListAnimator="@null"
-            android:elevation="0dp"/>
+            android:elevation="0dp"
+            android:letterSpacing="0.8"/>
 
-        <!-- Контактная информация -->
+        <!-- Контактная информация - компактнее и внизу -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="48dp"
             android:padding="8dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Техническая поддержка: Гусаров Егор Алексеевич"
-                android:textSize="13sp"
-                android:textColor="#81C784"
-                android:layout_marginBottom="4dp"/>
+                android:text="Егор Алексеевич Гусаров"
+                android:textSize="14sp"
+                android:textColor="#8F9BB3"
+                android:layout_marginBottom="4dp"
+                android:textStyle="bold"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="support@garrison.ru"
+                android:text="Техническая поддержка"
+                android:textSize="12sp"
+                android:textColor="#5A6A8F"
+                android:layout_marginBottom="2dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="gusar@garrison.ru"
                 android:textSize="13sp"
-                android:textColor="#4CAF50"
-                android:textStyle="italic"/>
+                android:textColor="#4F8AFF"
+                android:textStyle="normal"/>
         </LinearLayout>
 
         <!-- Версия приложения -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Горнизон v1.0.0"
+            android:text="Горнизон · v1.0.0"
             android:textSize="11sp"
-            android:textColor="#A5D6A7"
+            android:textColor="#3A4A6F"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"/>
 

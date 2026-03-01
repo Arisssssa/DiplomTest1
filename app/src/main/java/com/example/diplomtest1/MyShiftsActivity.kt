@@ -66,7 +66,6 @@ class MyShiftsActivity : AppCompatActivity() {
                     DatabaseConfig.PASS
                 )
 
-                // Сначала получаем employee_id по user_id
                 val userStmt = conn.prepareStatement("SELECT employee_id FROM users WHERE id = ?")
                 userStmt.setInt(1, userId)
                 val userRs = userStmt.executeQuery()
@@ -86,7 +85,6 @@ class MyShiftsActivity : AppCompatActivity() {
                     return@launch
                 }
 
-                // Загружаем смены с названиями объектов
                 val shiftStmt = conn.prepareStatement(
                     """
                     SELECT s.id, o.name AS object_name, 
@@ -133,7 +131,6 @@ class MyShiftsActivity : AppCompatActivity() {
     }
 }
 
-// Адаптер для RecyclerView
 class ShiftAdapter : RecyclerView.Adapter<ShiftAdapter.ViewHolder>() {
     private val shifts = mutableListOf<Shift>()
     private val formatter = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())

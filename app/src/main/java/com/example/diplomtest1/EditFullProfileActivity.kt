@@ -1,5 +1,5 @@
 package com.example.diplomtest1
-
+//РАСШИРЕННО ОТРЕДАКТИРОВАТЬ ПРОФИЛЬ
 import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Bundle
@@ -31,7 +31,7 @@ class EditFullProfileActivity : AppCompatActivity() {
             return
         }
 
-        // Заполняем поля
+        // ЗАПОЛНИТЬ ПОЛЯ
         binding.etLastName.setText(intent.getStringExtra("last_name"))
         binding.etFirstName.setText(intent.getStringExtra("first_name"))
         binding.etMiddleName.setText(intent.getStringExtra("middle_name"))
@@ -43,7 +43,7 @@ class EditFullProfileActivity : AppCompatActivity() {
         binding.etInn.setText(intent.getStringExtra("inn"))
         binding.etStatus.setText(intent.getStringExtra("status"))
 
-        // Клик по дате — DatePicker
+        // ДАТАПИКЕР ПО ДАТЕ КЛИК
         binding.etBirthDate.setOnClickListener {
             showDatePicker()
         }
@@ -90,7 +90,7 @@ class EditFullProfileActivity : AppCompatActivity() {
             return
         }
 
-        // Преобразуем дату в SQL-формат (yyyy-MM-dd)
+        // ДАТА В СКЛ ФОРМАТ ПРЕОБР
         var birthDateSql: String? = null
         if (birthDateStr.isNotEmpty()) {
             try {

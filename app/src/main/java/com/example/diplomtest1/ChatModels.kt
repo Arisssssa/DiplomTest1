@@ -1,6 +1,5 @@
-// ChatModels.kt
 package com.example.diplomtest1
-
+//КЛАСС
 import java.util.Date
 
 data class ChatGroup(
@@ -54,4 +53,3 @@ data class SendMessageRequest(
     val fileName: String? = null,
     val fileSize: Int? = null
 )
-// КОНЕЦ ФАЙЛА - НИКАКОГО XML ЗДЕСЬ!

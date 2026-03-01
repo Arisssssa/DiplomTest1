@@ -1,73 +1,190 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="#0A1428"
+    android:padding="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp"
+        android:background="#0A1428">
 
-        <com.google.android.material.textfield.TextInputLayout
+        <!-- ID сотрудника -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Сотрудник">
-            <Spinner
-                android:id="@+id/spinnerEmployee"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:text="ID СОТРУДНИКА *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:layout_marginBottom="4dp"/>
 
-        <com.google.android.material.textfield.TextInputLayout
+        <Spinner
+            android:id="@+id/spinnerEmployee"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="16dp"
+            android:background="#1A2642"
+            android:popupBackground="#1A2642"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp" />
+
+        <!-- ID объекта -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Объект">
-            <Spinner
-                android:id="@+id/spinnerObject"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:text="ID ОБЪЕКТА *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:layout_marginBottom="4dp"/>
 
-        <com.google.android.material.textfield.TextInputLayout
+        <Spinner
+            android:id="@+id/spinnerObject"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="16dp"
+            android:background="#1A2642"
+            android:popupBackground="#1A2642"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp" />
+
+        <!-- Статус -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Статус">
-            <Spinner
-                android:id="@+id/spinnerStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:text="СТАТУС *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:layout_marginBottom="4dp"/>
 
-        <com.google.android.material.textfield.TextInputLayout
+        <Spinner
+            android:id="@+id/spinnerStatus"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etStartDatetime"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Начало (дд.мм.гггг чч:мм)" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:layout_height="52dp"
+            android:layout_marginBottom="16dp"
+            android:background="#1A2642"
+            android:popupBackground="#1A2642"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp" />
 
-        <com.google.android.material.textfield.TextInputLayout
+        <!-- Начало -->
+        <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etEndDatetime"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Окончание (дд.мм.гггг чч:мм)" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:layout_height="wrap_content"
+            android:text="НАЧАЛО СМЕНЫ *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:layout_marginBottom="4dp"/>
 
-        <com.google.android.material.textfield.TextInputLayout
+        <EditText
+            android:id="@+id/etStartDatetime"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etNotes"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Примечания" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:layout_height="52dp"
+            android:layout_marginBottom="16dp"
+            android:hint="дд.мм.гггг чч:мм"
+            android:inputType="date"
+            android:focusable="false"
+            android:clickable="true"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#8F9BB3"
+            android:textSize="15sp"
+            android:background="#1A2642"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp" />
+
+        <!-- Окончание -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ОКОНЧАНИЕ СМЕНЫ *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:layout_marginBottom="4dp"/>
+
+        <EditText
+            android:id="@+id/etEndDatetime"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="16dp"
+            android:hint="дд.мм.гггг чч:мм"
+            android:inputType="date"
+            android:focusable="false"
+            android:clickable="true"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#8F9BB3"
+            android:textSize="15sp"
+            android:background="#1A2642"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp" />
+
+        <!-- Примечания -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ПРИМЕЧАНИЯ"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:layout_marginBottom="4dp"/>
+
+        <EditText
+            android:id="@+id/etNotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:hint="Дополнительная информация"
+            android:inputType="textMultiLine"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#8F9BB3"
+            android:textSize="15sp"
+            android:background="#1A2642"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:minLines="3"
+            android:maxLines="5"
+            android:gravity="top" />
+
+        <!-- Кнопки -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/btnCancel"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Отмена"
+                android:textColor="#8F9BB3"
+                android:textSize="15sp"
+                android:backgroundTint="#1A2642" />
+
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="Сохранить"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:backgroundTint="#2196F3" />
+
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>

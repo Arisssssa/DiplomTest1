@@ -4,23 +4,24 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FDF8">
+    android:background="#0A1428">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
-        android:elevation="4dp">
+        android:background="#1A2642"
+        android:elevation="0dp">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#FFFFFF"
+            android:background="#1A2642"
             app:title="Пользователи"
-            app:titleTextColor="#2E7D32"
-            app:navigationIcon="@drawable/ic_arrow_right"
-            app:navigationIconTint="#2E7D32"/>
+            app:titleTextColor="#FFFFFF"
+            app:titleCentered="true"
+            app:navigationIconTint="#FFFFFF"
+            app:elevation="0dp"/>
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -28,26 +29,98 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="16dp"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:padding="20dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:background="#0A1428">
 
-        <!-- Заголовок -->
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- Заголовок и статистика -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Пользователи"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="#2E7D32"/>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Список всех пользователей системы"
-            android:textSize="14sp"
-            android:textColor="#66BB6A"
-            android:layout_marginTop="4dp"/>
+            android:orientation="vertical"
+            android:layout_marginBottom="20dp">
 
-        <!-- 🔍 Панель поиска и управления -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Управление пользователями"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="4dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Всего пользователей:"
+                    android:textSize="14sp"
+                    android:textColor="#8F9BB3"/>
+
+                <TextView
+                    android:id="@+id/tvTotalUsers"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="18"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#4FC3FF"
+                    android:gravity="end"/>
+            </LinearLayout>
+
+            <!-- Статистика по ролям -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Администраторы:"
+                    android:textSize="12sp"
+                    android:textColor="#8F9BB3"/>
+
+                <TextView
+                    android:id="@+id/tvAdminsCount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="3"
+                    android:textSize="12sp"
+                    android:textColor="#2196F3"
+                    android:gravity="end"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Менеджеры:"
+                    android:textSize="12sp"
+                    android:textColor="#8F9BB3"
+                    android:layout_marginStart="16dp"/>
+
+                <TextView
+                    android:id="@+id/tvManagersCount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="5"
+                    android:textSize="12sp"
+                    android:textColor="#4FC3FF"
+                    android:gravity="end"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Панель поиска и управления -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -60,56 +133,69 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="Поиск"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                app:endIconMode="clear_text">
+                android:layout_marginEnd="12dp"
+                android:hint="Поиск по имени или email"
+                app:boxBackgroundColor="#1A2642"
+                app:boxStrokeColor="#2A3A66"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxCornerRadiusTopEnd="8dp"
+                app:boxCornerRadiusTopStart="8dp"
+                app:boxCornerRadiusBottomEnd="8dp"
+                app:boxCornerRadiusBottomStart="8dp"
+                app:endIconMode="clear_text"
+                app:hintTextColor="#2196F3">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etSearch"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:inputType="text"
-                    android:maxLines="1" />
+                    android:maxLines="1"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#8F9BB3"
+                    android:textSize="14sp" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Кнопка фильтра -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnFilter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#1A2642"
                 app:icon="@android:drawable/ic_menu_manage"
-                app:iconTint="#FFFFFF"
-                app:backgroundTint="#4CAF50"
-                app:cornerRadius="8dp" />
+                app:iconTint="#8F9BB3"
+                app:cornerRadius="8dp"
+                app:strokeColor="#2A3A66"
+                app:strokeWidth="1dp" />
 
         </LinearLayout>
 
-        <!-- Кнопка Добавить (для админа/менеджера) -->
-        <!-- Кнопка Добавить (для админа/менеджера) -->
-        <Button
+        <!-- Кнопка Добавить (для админа) -->
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddUser"
             android:layout_width="match_parent"
-            android:layout_height="76dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="24dp"
-            android:gravity="center"
-            android:text="Добавить пользователя"
+            android:layout_height="56dp"
+            android:layout_marginBottom="20dp"
+            android:text="+ Добавить пользователя"
             android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:background="@drawable/button_add_user_background"
-            android:drawableStart="@drawable/ic_add"
-            android:drawablePadding="16dp" />
+            android:textSize="15sp"
+            android:textStyle="normal"
+            android:backgroundTint="#2196F3"
+            app:cornerRadius="8dp"
+            app:icon="@android:drawable/ic_input_add"
+            app:iconGravity="textStart"
+            app:iconTint="#FFFFFF" />
 
         <!-- Прогресс -->
         <ProgressBar
             android:id="@+id/progressBar"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_gravity="center"
             android:layout_marginTop="24dp"
-            android:indeterminateTint="#4CAF50"
+            android:indeterminateTint="#2196F3"
             android:visibility="gone"/>
 
         <!-- Список или пустое состояние -->
@@ -117,49 +203,66 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="8dp">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewUsers"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingBottom="8dp" />
+                android:paddingBottom="16dp" />
 
+            <!-- Состояние пустого списка -->
             <LinearLayout
                 android:id="@+id/emptyState"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:visibility="gone">
+                android:visibility="gone"
+                android:padding="32dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="👤"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:text="👥"
                     android:textSize="48sp"
+                    android:gravity="center"
+                    android:background="#1A2642"
+                    android:padding="16dp"
                     android:layout_marginBottom="16dp"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Нет пользователей"
-                    android:textSize="18sp"
+                    android:textSize="20sp"
                     android:textStyle="bold"
-                    android:textColor="#757575"
+                    android:textColor="#FFFFFF"
                     android:layout_marginBottom="8dp"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Добавьте первого пользователя"
+                    android:text="Добавьте первого пользователя, чтобы начать работу"
                     android:textSize="14sp"
-                    android:textColor="#9E9E9E"
-                    android:gravity="center"/>
+                    android:textColor="#8F9BB3"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"/>
             </LinearLayout>
 
         </FrameLayout>
+
+        <!-- Версия -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Горнизон · Управление пользователями v1.0.0"
+            android:textSize="11sp"
+            android:textColor="#3A4A6F"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
 
     </LinearLayout>
 

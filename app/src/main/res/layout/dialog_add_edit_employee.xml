@@ -1,155 +1,563 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="#0A1428"
+    android:padding="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp"
+        android:background="#0A1428">
 
-        <!-- Имя -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <!-- Заголовок формы -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp">
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="👤"
+                android:textSize="32sp"
+                android:gravity="center"
+                android:background="#1A2642"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Добавление сотрудника"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="НОВАЯ ЗАПИСЬ В БАЗЕ ДАННЫХ"
+                android:textSize="11sp"
+                android:textColor="#2196F3"
+                android:letterSpacing="0.8" />
+        </LinearLayout>
+
+        <!-- Разделитель: Личные данные -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginVertical="8dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ЛИЧНЫЕ ДАННЫЕ"
+                android:textSize="11sp"
+                android:textColor="#2196F3"
+                android:paddingHorizontal="16dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+        </LinearLayout>
+
+        <!-- Имя -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ИМЯ *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etFirstName"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Имя *"
-                android:inputType="textCapWords" />
+                android:layout_height="52dp"
+                android:hint="Введите имя"
+                android:inputType="textCapWords"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Фамилия -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp">
+            android:text="ФАМИЛИЯ *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etLastName"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Фамилия *"
-                android:inputType="textCapWords" />
+                android:layout_height="52dp"
+                android:hint="Введите фамилию"
+                android:inputType="textCapWords"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Отчество -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp">
+            android:text="ОТЧЕСТВО"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etMiddleName"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Отчество"
-                android:inputType="textCapWords" />
+                android:layout_height="52dp"
+                android:hint="Введите отчество (необязательно)"
+                android:inputType="textCapWords"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Дата рождения -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <!-- Разделитель: Документы -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp">
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginVertical="16dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ДОКУМЕНТЫ"
+                android:textSize="11sp"
+                android:textColor="#2196F3"
+                android:paddingHorizontal="16dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+        </LinearLayout>
+
+        <!-- Дата рождения -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ДАТА РОЖДЕНИЯ *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:endIconTint="#8F9BB3"
+            app:startIconDrawable="@android:drawable/ic_menu_today"
+            app:startIconTint="#8F9BB3">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etBirthDate"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Дата рождения (дд.мм.гггг)"
-                android:inputType="date" />
+                android:layout_height="52dp"
+                android:hint="дд.мм.гггг"
+                android:inputType="date"
+                android:focusable="false"
+                android:clickable="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Паспорт -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp">
+            android:text="ПАСПОРТ *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPassportSeries"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Паспорт (1234 567890)"
-                android:inputType="number" />
+                android:layout_height="52dp"
+                android:hint="1234 567890"
+                android:inputType="number"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Адрес -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp">
+            android:text="АДРЕС *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etAddress"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Адрес"
-                android:inputType="textPostalAddress" />
+                android:layout_height="52dp"
+                android:hint="Введите адрес"
+                android:inputType="textPostalAddress"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Телефон -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp">
+            android:text="ТЕЛЕФОН *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_call"
+            app:startIconTint="#8F9BB3">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPhone"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Телефон (+7XXX...)"
-                android:inputType="phone" />
+                android:layout_height="52dp"
+                android:hint="+7 (XXX) XXX-XX-XX"
+                android:inputType="phone"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- СНИЛС -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp">
+            android:text="СНИЛС *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etSnils"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="СНИЛС (123-456-789 01)"
-                android:inputType="number" />
+                android:layout_height="52dp"
+                android:hint="123-456-789 01"
+                android:inputType="number"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- ИНН -->
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp">
+            android:text="ИНН *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etInn"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="ИНН (12 цифр)"
-                android:inputType="number" />
+                android:layout_height="52dp"
+                android:hint="12 цифр"
+                android:inputType="number"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
         </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Разделитель: Статус -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginVertical="8dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="СТАТУС"
+                android:textSize="11sp"
+                android:textColor="#2196F3"
+                android:paddingHorizontal="16dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+        </LinearLayout>
 
         <!-- Статус - SPINNER -->
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Статус *"
-            android:textColor="#2E7D32"
-            android:textSize="14sp"
-            android:layout_marginBottom="8dp"/>
-
-        <Spinner
-            android:id="@+id/spStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:padding="12dp"/>
+            android:text="СТАТУС *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_manage"
+            app:startIconTint="#8F9BB3">
+
+            <Spinner
+                android:id="@+id/spStatus"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@android:color/transparent"
+                android:spinnerMode="dropdown"
+                android:popupBackground="#1A2642"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Кнопки действий -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp">
+
+
+        </LinearLayout>
+
+        <!-- Версия -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Горнизон · Добавление сотрудника v1.0.0"
+            android:textSize="11sp"
+            android:textColor="#3A4A6F"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp" />
 
     </LinearLayout>
 </ScrollView>

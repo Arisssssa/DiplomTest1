@@ -1,5 +1,6 @@
-// com.example.diplomtest1/ChangeAdapter.kt
 package com.example.diplomtest1
+//НАРЯДЫ
+
 
 import android.view.LayoutInflater
 import android.view.View
@@ -48,7 +49,7 @@ class ChangeAdapter(
         holder.tvStatus.text = item.status
         holder.tvCreatedAt.text = "Создано: ${item.createdAt}"
 
-        // ✅ ПРАВИЛЬНО — cardView, а не cardZone!
+        // cardView, а не cardZone
         holder.cardView.setOnClickListener {
             onCardClick(item)
         }

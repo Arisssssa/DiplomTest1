@@ -1,5 +1,5 @@
 package com.example.diplomtest1
-
+//ГЛАВНАЯ СТР ЧАТОВ
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast

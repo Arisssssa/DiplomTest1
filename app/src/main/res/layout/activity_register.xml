@@ -3,91 +3,98 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#F8FDF8">
+    android:background="#0A1428">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="32dp"
-        android:layout_marginTop="48dp"
-        android:layout_marginBottom="48dp">
+        android:padding="24dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="24dp">
 
-        <!-- Заголовок регистрации -->
+        <!-- Заголовок регистрации - строже и компактнее -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:layout_marginBottom="32dp">
+            android:layout_marginBottom="40dp">
 
             <!-- Иконка регистрации -->
             <LinearLayout
-                android:layout_width="64dp"
-                android:layout_height="64dp"
-                android:background="@drawable/register_circle_bg"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/circle_blue_gradient"
                 android:gravity="center"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="12dp"
+                android:elevation="4dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="✏️"
+                    android:text="+"
                     android:textSize="28sp"
-                    android:textColor="#FFFFFF"/>
+                    android:textStyle="bold"
+                    android:textColor="@color/white"/>
             </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Создание аккаунта"
-                android:textSize="26sp"
+                android:text="Регистрация"
+                android:textSize="28sp"
                 android:textStyle="bold"
-                android:textColor="#2E7D32"
-                android:layout_marginBottom="8dp"/>
+                android:textColor="@color/white"
+                android:layout_marginBottom="4dp"
+                android:letterSpacing="0.5"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Заполните данные для регистрации"
-                android:textSize="14sp"
-                android:textColor="#66BB6A"
-                android:alpha="0.9"/>
+                android:text="НОВЫЙ ПОЛЬЗОВАТЕЛЬ"
+                android:textSize="11sp"
+                android:textColor="@color/blue"
+                android:alpha="0.8"
+                android:letterSpacing="1.2"/>
         </LinearLayout>
 
-        <!-- Личные данные -->
+        <!-- Личные данные - заголовок секции -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Личные данные"
-            android:textSize="16sp"
+            android:text="ЛИЧНЫЕ ДАННЫЕ"
+            android:textSize="12sp"
             android:textStyle="bold"
-            android:textColor="#388E3C"
-            android:layout_marginBottom="12dp"/>
+            android:textColor="@color/blue"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="16dp"/>
 
         <!-- Фамилия -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/edittext_background"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/input_dark_blue_bg"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
 
             <EditText
                 android:id="@+id/etRegLastName"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:hint="Фамилия"
                 android:inputType="textPersonName"
                 android:background="@android:color/transparent"
-                android:textColor="#1B5E20"
+                android:textColor="@color/white"
+                android:textColorHint="@color/gray"
                 android:textSize="16sp"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp"/>
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:maxLines="1"/>
         </LinearLayout>
 
         <!-- Имя -->
@@ -95,24 +102,26 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/edittext_background"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/input_dark_blue_bg"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
 
             <EditText
                 android:id="@+id/etRegFirstName"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:hint="Имя"
                 android:inputType="textPersonName"
                 android:background="@android:color/transparent"
-                android:textColor="#1B5E20"
+                android:textColor="@color/white"
+                android:textColorHint="@color/gray"
                 android:textSize="16sp"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp"/>
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:maxLines="1"/>
         </LinearLayout>
 
         <!-- Отчество -->
@@ -120,66 +129,64 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/edittext_background"
+            android:layout_marginBottom="32dp"
+            android:background="@drawable/input_dark_blue_bg"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
 
             <EditText
                 android:id="@+id/etRegMiddleName"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:hint="Отчество (необязательно)"
                 android:inputType="textPersonName"
                 android:background="@android:color/transparent"
-                android:textColor="#1B5E20"
+                android:textColor="@color/white"
+                android:textColorHint="@color/gray"
                 android:textSize="16sp"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp"/>
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:maxLines="1"/>
         </LinearLayout>
 
-        <!-- Контактные данные -->
+        <!-- Контактные данные - заголовок секции -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Контактные данные"
-            android:textSize="16sp"
+            android:text="КОНТАКТНЫЕ ДАННЫЕ"
+            android:textSize="12sp"
             android:textStyle="bold"
-            android:textColor="#388E3C"
-            android:layout_marginBottom="12dp"/>
+            android:textColor="@color/blue"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="16dp"/>
 
         <!-- Логин -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/edittext_background"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/input_dark_blue_bg"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Логин"
-                android:textSize="12sp"
-                android:textColor="#388E3C"/>
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
 
             <EditText
                 android:id="@+id/etRegLogin"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="Придумайте логин"
+                android:layout_height="52dp"
+                android:hint="Логин"
                 android:inputType="text"
                 android:background="@android:color/transparent"
-                android:textColor="#1B5E20"
+                android:textColor="@color/white"
+                android:textColorHint="@color/gray"
                 android:textSize="16sp"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp"/>
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:maxLines="1"/>
         </LinearLayout>
 
         <!-- Email -->
@@ -187,31 +194,26 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/edittext_background"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/input_dark_blue_bg"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Email"
-                android:textSize="12sp"
-                android:textColor="#388E3C"/>
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
 
             <EditText
                 android:id="@+id/etRegEmail"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="example@garrison.ru"
+                android:layout_height="52dp"
+                android:hint="Электронная почта"
                 android:inputType="textEmailAddress"
                 android:background="@android:color/transparent"
-                android:textColor="#1B5E20"
+                android:textColor="@color/white"
+                android:textColorHint="@color/gray"
                 android:textSize="16sp"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp"/>
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:maxLines="1"/>
         </LinearLayout>
 
         <!-- Телефон -->
@@ -219,73 +221,64 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/edittext_background"
+            android:layout_marginBottom="32dp"
+            android:background="@drawable/input_dark_blue_bg"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Телефон"
-                android:textSize="12sp"
-                android:textColor="#388E3C"/>
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
 
             <EditText
                 android:id="@+id/etRegPhone"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="+7 (XXX) XXX-XX-XX"
+                android:layout_height="52dp"
+                android:hint="Телефон"
                 android:inputType="phone"
                 android:background="@android:color/transparent"
-                android:textColor="#1B5E20"
+                android:textColor="@color/white"
+                android:textColorHint="@color/gray"
                 android:textSize="16sp"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp"/>
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:maxLines="1"/>
         </LinearLayout>
 
-        <!-- Безопасность -->
+        <!-- Безопасность - заголовок секции -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Безопасность"
-            android:textSize="16sp"
+            android:text="БЕЗОПАСНОСТЬ"
+            android:textSize="12sp"
             android:textStyle="bold"
-            android:textColor="#388E3C"
-            android:layout_marginBottom="12dp"/>
+            android:textColor="@color/blue"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="16dp"/>
 
         <!-- Пароль -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/edittext_background"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/input_dark_blue_bg"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Пароль"
-                android:textSize="12sp"
-                android:textColor="#388E3C"/>
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
 
             <EditText
                 android:id="@+id/etRegPassword"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="Не менее 8 символов"
+                android:layout_height="52dp"
+                android:hint="Пароль"
                 android:inputType="textPassword"
                 android:background="@android:color/transparent"
-                android:textColor="#1B5E20"
+                android:textColor="@color/white"
+                android:textColorHint="@color/gray"
                 android:textSize="16sp"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp"/>
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:maxLines="1"/>
         </LinearLayout>
 
         <!-- Подтверждение пароля -->
@@ -293,31 +286,26 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="32dp"
-            android:background="@drawable/edittext_background"
+            android:layout_marginBottom="40dp"
+            android:background="@drawable/input_dark_blue_bg"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Подтверждение пароля"
-                android:textSize="12sp"
-                android:textColor="#388E3C"/>
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
 
             <EditText
                 android:id="@+id/etRegPasswordConfirm"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="Повторите пароль"
+                android:layout_height="52dp"
+                android:hint="Подтверждение пароля"
                 android:inputType="textPassword"
                 android:background="@android:color/transparent"
-                android:textColor="#1B5E20"
+                android:textColor="@color/white"
+                android:textColorHint="@color/gray"
                 android:textSize="16sp"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp"/>
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:maxLines="1"/>
         </LinearLayout>
 
         <!-- Кнопка регистрации -->
@@ -325,14 +313,44 @@
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:background="@drawable/button_green_gradient"
+            android:background="@drawable/button_blue_gradient"
             android:text="Создать аккаунт"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
+            android:textColor="@color/white"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:stateListAnimator="@null"
             android:elevation="4dp"
-            android:letterSpacing="0.02"/>
+            android:letterSpacing="1.2"/>
+
+        <!-- Разделитель -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginVertical="24dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="или"
+                android:textSize="14sp"
+                android:textColor="@color/blue"
+                android:alpha="0.7"
+                android:paddingHorizontal="16dp"/>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F"/>
+        </LinearLayout>
 
         <!-- Ссылка на вход -->
         <LinearLayout
@@ -340,15 +358,14 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center"
-            android:layout_marginTop="24dp"
-            android:padding="16dp">
+            android:layout_marginBottom="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Уже есть аккаунт?"
                 android:textSize="14sp"
-                android:textColor="#757575"/>
+                android:textColor="@color/gray"/>
 
             <TextView
                 android:id="@+id/tvGoToLogin"
@@ -356,22 +373,22 @@
                 android:layout_height="wrap_content"
                 android:text=" Войти"
                 android:textSize="14sp"
-                android:textColor="#2E7D32"
+                android:textColor="@color/blue"
                 android:textStyle="bold"
-                android:paddingStart="8dp"/>
+                android:paddingStart="4dp"/>
         </LinearLayout>
 
         <!-- Условия -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Нажимая кнопку, вы соглашаетесь с условиями использования"
-            android:textSize="12sp"
-            android:textColor="#A5D6A7"
+            android:textSize="11sp"
+            android:textColor="@color/gray_dark"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="24dp"
             android:gravity="center"
-            android:textAlignment="center"/>
+            android:lineSpacingExtra="2dp"
+            android:paddingHorizontal="16dp"/>
 
     </LinearLayout>
 </ScrollView>

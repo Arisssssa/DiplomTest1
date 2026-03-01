@@ -1,5 +1,5 @@
 package com.example.diplomtest1
-
+//ЭТО ЧАТЫ
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup

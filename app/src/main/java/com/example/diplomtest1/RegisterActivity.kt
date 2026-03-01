@@ -39,7 +39,6 @@ class RegisterActivity : AppCompatActivity() {
             val password = findViewById<android.widget.EditText>(R.id.etRegPassword).text.toString().trim()
             val passwordConfirm = findViewById<android.widget.EditText>(R.id.etRegPasswordConfirm).text.toString().trim()
 
-            // === ВАЛИДАЦИЯ ФИО ===
             if (lastName.isEmpty() || firstName.isEmpty()) {
                 Toast.makeText(this, "Фамилия и имя обязательны", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
@@ -50,19 +49,16 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // === ВАЛИДАЦИЯ ЛОГИНА ===
             if (login.isEmpty() || !isValidLogin(login)) {
                 Toast.makeText(this, "Логин: 3–20 символов, латиница, цифры, '_', '-'", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // === ВАЛИДАЦИЯ EMAIL ===
             if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 Toast.makeText(this, "Неверный формат email", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // === ВАЛИДАЦИЯ ТЕЛЕФОНА ===
             val cleanPhone = phoneRaw.replace(Regex("[^0-9+]"), "")
 
             Log.d(TAG, "Phone validation:")
@@ -86,7 +82,6 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // === ВАЛИДАЦИЯ ПАРОЛЯ ===
             if (password.length < 6) {
                 Toast.makeText(this, "Пароль должен быть не менее 6 символов", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
@@ -156,10 +151,8 @@ class RegisterActivity : AppCompatActivity() {
                 rs.close()
                 Log.d(TAG, "Uniqueness check passed")
 
-                // ВСТАВКА В EMPLOYEES С ТЕЛЕФОНОМ
                 Log.d(TAG, "Inserting into employees table with phone...")
 
-                // Вариант 1: Если в employees есть поле phone
                 empStmt = conn.prepareStatement(
                     "INSERT INTO employees (first_name, last_name, middle_name, phone) VALUES (?, ?, ?, ?)",
                     java.sql.Statement.RETURN_GENERATED_KEYS
@@ -193,7 +186,6 @@ class RegisterActivity : AppCompatActivity() {
                     return@launch
                 }
 
-                // ВСТАВКА В USERS С ТЕЛЕФОНОМ
                 Log.d(TAG, "Inserting into users table...")
                 Log.d(TAG, "Values: login='$login', email='$email', phone='$phone', role_id=3, employee_id=$employeeId")
 
@@ -243,7 +235,6 @@ class RegisterActivity : AppCompatActivity() {
                     Toast.makeText(this@RegisterActivity, errorMsg, Toast.LENGTH_LONG).show()
                 }
             } finally {
-                // Закрываем ресурсы
                 try {
                     userStmt?.close()
                     empStmt?.close()

@@ -40,7 +40,7 @@ class MainActivity : AppCompatActivity() {
                         DatabaseConfig.PASS
                     )
 
-                    // Запрос БЕЗ ФИО — их нет в users!
+                    // Запрос БЕЗ ФИО
                     val stmt = connection.prepareStatement(
                         "SELECT id, login, email, phone, role_id, password_hash FROM users WHERE login = ?"
                     )
@@ -82,8 +82,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
-
-    // Добавьте эту функцию для тестирования соединения
+//тест соединение
     private fun testDatabaseConnection() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -92,8 +91,7 @@ class MainActivity : AppCompatActivity() {
                     DatabaseConfig.USER,
                     DatabaseConfig.PASS
                 )
-
-                // Проверить структуру таблицы
+//проверить структр табл
                 val stmt = conn.createStatement()
                 val rs = stmt.executeQuery("DESCRIBE users")
 
@@ -123,7 +121,6 @@ class MainActivity : AppCompatActivity() {
             putExtra("email", email)
             putExtra("phone", phone)
             putExtra("role_id", roleId)
-            // ФИО НЕ передаём — ProfileActivity сам загрузит из employees!
         }
         startActivity(intent)
         finish()

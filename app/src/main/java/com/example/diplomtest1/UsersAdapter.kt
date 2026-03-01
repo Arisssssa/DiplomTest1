@@ -5,12 +5,12 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.diplomtest1.databinding.ItemUserBinding
-import com.example.diplomtest1.model.Users  // ← Обрати внимание: Users
+import com.example.diplomtest1.model.Users  //Users
 
 class UsersAdapter(
-    private val users: MutableList<Users>,  // ← Изменено: Users
+    private val users: MutableList<Users>,  //Users
     private val userRoleId: Int,
-    private val onItemClick: (Users) -> Unit  // ← Изменено: Users
+    private val onItemClick: (Users) -> Unit  // Users
 ) : RecyclerView.Adapter<UsersAdapter.UserViewHolder>() {
 
     inner class UserViewHolder(private val binding: ItemUserBinding) : RecyclerView.ViewHolder(binding.root) {
@@ -26,7 +26,6 @@ class UsersAdapter(
             }
             binding.tvCreatedAt.text = user.createdAt ?: "—"
 
-            // Отображаем ФИО сотрудника, если привязан
             if (!user.employeeFio.isNullOrEmpty()) {
                 binding.tvEmployeeFio.text = "Сотрудник: ${user.employeeFio}"
                 binding.tvEmployeeFio.visibility = View.VISIBLE

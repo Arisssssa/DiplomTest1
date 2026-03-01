@@ -30,12 +30,12 @@ class UsersListActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityUsersListBinding
     private lateinit var usersAdapter: UsersAdapter
-    private val usersList = mutableListOf<Users>() // ← ИЗМЕНЕНО: Users
+    private val usersList = mutableListOf<Users>() //Users
     private var userRoleId = 0 // 1-админ, 2-менеджер, 3-охранник
 
-    // 🔍 Фильтр и поиск
+    // Фильтр и поиск
     private var currentFilter: FilterOption = FilterOption.ALL
-    private var fullUserList = mutableListOf<Users>() // ← ИЗМЕНЕНО: Users
+    private var fullUserList = mutableListOf<Users>() //Users
 
     enum class FilterOption {
         ALL,
@@ -137,7 +137,6 @@ class UsersListActivity : AppCompatActivity() {
                 )
 
                 val stmt = conn.createStatement()
-                // ⬇ JOIN с employees, чтобы получить ФИО
                 val rs = stmt.executeQuery("""
                 SELECT 
                     u.id, u.login, u.email, u.phone, u.role_id, u.employee_id, u.created_at,
@@ -191,7 +190,7 @@ class UsersListActivity : AppCompatActivity() {
     private fun applyFilters() {
         var filtered = fullUserList.toMutableList()
 
-        // 🔍 Поиск
+        // Поиск
         val query = binding.etSearch.text.toString().lowercase().trim()
         if (query.isNotEmpty()) {
             filtered = filtered.filter { user ->
@@ -201,7 +200,7 @@ class UsersListActivity : AppCompatActivity() {
             }.toMutableList()
         }
 
-        // 🗂 Фильтр по роли
+        // Фильтр по роли
         filtered = when (currentFilter) {
             FilterOption.ALL -> filtered
             FilterOption.ADMIN -> filtered.filter { it.roleId == 1 }.toMutableList()
@@ -209,7 +208,7 @@ class UsersListActivity : AppCompatActivity() {
             FilterOption.SECURITY -> filtered.filter { it.roleId == 3 }.toMutableList()
         }
 
-        // 🖥 Обновление UI
+        // Обновление UI
         usersList.clear()
         usersList.addAll(filtered)
         usersAdapter.notifyDataSetChanged()
@@ -225,8 +224,6 @@ class UsersListActivity : AppCompatActivity() {
             binding.recyclerViewUsers.visibility = View.VISIBLE
         }
     }
-
-    // =============== Dialogs ===============
 
 
 
@@ -305,7 +302,6 @@ class UsersListActivity : AppCompatActivity() {
                     return@setPositiveButton
                 }
 
-                // selectedRoleId всегда задан (изначально userItem.roleId)
 
                 updateUser(userItem.id, login, email, phone, selectedRoleId, selectedEmployeeId)
             }
@@ -315,7 +311,7 @@ class UsersListActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    private fun showUserActionsDialog(userItem: Users) { // ← ИЗМЕНЕНО: Users
+    private fun showUserActionsDialog(userItem: Users) {
         val options = arrayOf("Редактировать", "Удалить")
         AlertDialog.Builder(this)
             .setTitle("Пользователь: ${userItem.login}")
@@ -329,7 +325,7 @@ class UsersListActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun showDeleteConfirmationDialog(userItem: Users) { // ← ИЗМЕНЕНО: Users
+    private fun showDeleteConfirmationDialog(userItem: Users) {
         AlertDialog.Builder(this)
             .setTitle("Подтверждение удаления")
             .setMessage("Вы уверены, что хотите удалить пользователя \"${userItem.login}\"?")
@@ -341,7 +337,6 @@ class UsersListActivity : AppCompatActivity() {
             .show()
     }
 
-    // =============== CRUD ===============
 
     private fun addUser(
         login: String,
@@ -477,7 +472,6 @@ class UsersListActivity : AppCompatActivity() {
     private fun showEmployeeSelectionDialog(
         onEmployeeSelected: (Int?, String?) -> Unit
     ) {
-        // Загрузи список сотрудников
         CoroutineScope(Dispatchers.IO).launch {
             val employees = mutableListOf<Pair<Int, String>>() // (id, ФИО)
             try {

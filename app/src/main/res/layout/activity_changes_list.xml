@@ -3,37 +3,50 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#0A1428">
 
-    <androidx.appcompat.widget.Toolbar
+    <!-- Кастомный Toolbar -->
+    <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        app:navigationIcon="?attr/homeAsUpIndicator"
-        android:theme="@style/ThemeOverlay.AppCompat.ActionBar" />
+        android:background="#1A2642"
+        app:title="Управление сменами"
+        app:titleTextColor="#FFFFFF"
+        app:titleCentered="true"
+        app:elevation="0dp" />
 
     <!-- Панель поиска и фильтров -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="8dp"
-        android:background="?android:attr/windowBackground">
+        android:padding="16dp"
+        android:background="#0A1428">
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="Поиск"
-            app:endIconMode="clear_text">
+            android:layout_marginEnd="12dp"
+            android:hint="Поиск по сотрудникам"
+            app:endIconMode="clear_text"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="#FFFFFF">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etSearch"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:inputType="text"
-                android:maxLines="1" />
+                android:maxLines="1"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="14sp" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -41,61 +54,155 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSort"
             style="@style/Widget.Material3.Button.IconButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:icon="@drawable/ic_sort" />
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="#1A2642"
+            app:icon="@drawable/ic_sort"
+            app:iconTint="#FFFFFF"
+            app:cornerRadius="8dp"
+            app:strokeColor="#2A3A66"
+            app:strokeWidth="1dp" />
 
         <!-- Кнопка фильтрации по статусу -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnFilter"
             style="@style/Widget.Material3.Button.IconButton"
-            android:layout_width="wrap_content"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:backgroundTint="#1A2642"
+            app:icon="@drawable/ic_filter"
+            app:iconTint="#FFFFFF"
+            app:cornerRadius="8dp"
+            app:strokeColor="#2A3A66"
+            app:strokeWidth="1dp" />
+
+    </LinearLayout>
+
+    <!-- Статистика смен (краткая) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="16dp"
+        android:background="#0A1428">
+
+        <TextView
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:icon="@drawable/ic_filter" />
+            android:layout_weight="1"
+            android:text="Активных смен:"
+            android:textSize="13sp"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvActiveShiftsCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="12"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#4FC3FF"
+            android:gravity="end" />
 
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:background="#0A1428">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <!-- Кнопка добавления смены (для админов) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddChange"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
                 android:layout_margin="16dp"
                 android:visibility="gone"
-                android:text="Добавить смену" />
+                android:text="+ Добавить новую смену"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="normal"
+                android:backgroundTint="#2196F3"
+                app:cornerRadius="8dp"
+                app:icon="@android:drawable/ic_input_add"
+                app:iconGravity="textStart"
+                app:iconTint="#FFFFFF" />
 
-            <TextView
+            <!-- Состояние пустого списка -->
+            <LinearLayout
                 android:id="@+id/emptyState"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:orientation="vertical"
                 android:gravity="center"
-                android:padding="32dp"
-                android:text="Смены не найдены"
-                android:visibility="gone" />
+                android:padding="48dp"
+                android:visibility="gone">
 
+                <TextView
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:text="📋"
+                    android:textSize="48sp"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"
+                    android:background="#1A2642"
+                    android:padding="16dp"
+                    android:layout_marginBottom="16dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Смены не найдены"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Нажмите кнопку выше, чтобы создать первую смену"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- RecyclerView для списка смен -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewChanges"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="16dp" />
+                android:paddingHorizontal="16dp"
+                android:clipToPadding="false"
+                android:paddingBottom="16dp" />
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
+    <!-- Прогресс бар -->
     <ProgressBar
         android:id="@+id/progressBar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_gravity="center"
-        android:visibility="gone" />
+        android:visibility="gone"
+        android:indeterminateTint="#2196F3" />
+
+    <!-- Нижняя навигация (опционально) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1E3A5F" />
 
 </LinearLayout>

@@ -4,23 +4,24 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FDF8">
+    android:background="#0A1428">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
-        android:elevation="4dp">
+        android:background="#1A2642"
+        android:elevation="0dp">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#FFFFFF"
+            android:background="#1A2642"
             app:title="Объекты охраны"
-            app:titleTextColor="#2E7D32"
-            app:navigationIcon="@drawable/ic_arrow_right"
-            app:navigationIconTint="#2E7D32"/>
+            app:titleTextColor="#FFFFFF"
+            app:titleCentered="true"
+            app:navigationIconTint="#FFFFFF"
+            app:elevation="0dp"/>
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -28,41 +29,130 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior"
-        android:padding="16dp">
+        android:padding="0dp"
+        android:background="#0A1428">
 
         <!-- ЕДИНСТВЕННЫЙ дочерний элемент NestedScrollView -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="20dp">
 
-
-
-            <!-- Заголовок -->
+            <!-- Заголовок и статистика -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:layout_marginBottom="24dp">
+                android:layout_marginBottom="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Объекты охраны"
+                    android:text="Объекты под охраной"
                     android:textSize="26sp"
                     android:textStyle="bold"
-                    android:textColor="#2E7D32"/>
+                    android:textColor="#FFFFFF"
+                    android:layout_marginBottom="4dp"/>
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Список всех объектов под охраной"
-                    android:textSize="14sp"
-                    android:textColor="#66BB6A"
-                    android:layout_marginTop="4dp"/>
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Всего объектов:"
+                        android:textSize="14sp"
+                        android:textColor="#8F9BB3"/>
+
+                    <TextView
+                        android:id="@+id/tvTotalObjects"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="12"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#4FC3FF"
+                        android:gravity="end"/>
+                </LinearLayout>
+
+                <!-- Статус объектов -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="8dp"
+                            android:background="#4FC3FF"
+                            android:layout_marginEnd="4dp"
+                            android:layout_gravity="center_vertical"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Активные:"
+                            android:textSize="12sp"
+                            android:textColor="#8F9BB3"/>
+
+                        <TextView
+                            android:id="@+id/tvActiveObjects"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="8"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#4FC3FF"
+                            android:layout_marginStart="4dp"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="8dp"
+                            android:background="#FFA726"
+                            android:layout_marginEnd="4dp"
+                            android:layout_gravity="center_vertical"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="На ремонте:"
+                            android:textSize="12sp"
+                            android:textColor="#8F9BB3"/>
+
+                        <TextView
+                            android:id="@+id/tvInactiveObjects"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="4"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFA726"
+                            android:layout_marginStart="4dp"/>
+                    </LinearLayout>
+
+                </LinearLayout>
             </LinearLayout>
 
-            <!-- 🔍 Панель поиска и фильтров -->
+            <!-- Панель поиска и фильтров -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -73,57 +163,81 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="Поиск"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    app:endIconMode="clear_text">
+                    android:layout_marginEnd="12dp"
+                    android:hint="Поиск по названию или адресу"
+                    app:boxBackgroundColor="#1A2642"
+                    app:boxStrokeColor="#2A3A66"
+                    app:boxStrokeWidth="1dp"
+                    app:boxStrokeWidthFocused="2dp"
+                    app:boxCornerRadiusTopEnd="8dp"
+                    app:boxCornerRadiusTopStart="8dp"
+                    app:boxCornerRadiusBottomEnd="8dp"
+                    app:boxCornerRadiusBottomStart="8dp"
+                    app:endIconMode="clear_text"
+                    app:hintTextColor="#2196F3">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etSearch"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="48dp"
                         android:inputType="text"
-                        android:maxLines="1" />
+                        android:maxLines="1"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#8F9BB3"
+                        android:textSize="14sp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSort"
                     style="@style/Widget.Material3.Button.IconButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="#1A2642"
                     app:icon="@android:drawable/ic_menu_sort_by_size"
-                    app:iconTint="#4CAF50" />
+                    app:iconTint="#8F9BB3"
+                    app:cornerRadius="8dp"
+                    app:strokeColor="#2A3A66"
+                    app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFilter"
                     style="@style/Widget.Material3.Button.IconButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="#1A2642"
                     app:icon="@android:drawable/ic_menu_manage"
-                    app:iconTint="#4CAF50" />
+                    app:iconTint="#8F9BB3"
+                    app:cornerRadius="8dp"
+                    app:strokeColor="#2A3A66"
+                    app:strokeWidth="1dp" />
 
             </LinearLayout>
+
             <!-- Кнопка Добавить (для админа/менеджера) -->
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddObject"
                 android:layout_width="match_parent"
-                android:layout_height="76dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="24dp"
-                android:gravity="center"
-                android:text="Добавить объект охраны"
+                android:layout_height="56dp"
+                android:layout_marginBottom="20dp"
+                android:text="+ Добавить объект"
                 android:textColor="#FFFFFF"
-                android:textSize="16sp"
-                android:background="@drawable/button_add_user_background"
-                android:drawableStart="@drawable/ic_add"
-                android:drawablePadding="16dp" />
+                android:textSize="15sp"
+                android:textStyle="normal"
+                android:backgroundTint="#2196F3"
+                app:cornerRadius="8dp"
+                app:icon="@android:drawable/ic_input_add"
+                app:iconGravity="textStart"
+                app:iconTint="#FFFFFF" />
 
-            <!-- Список объектов -->
+            <!-- Список объектов (скрыт по умолчанию) -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewObjects"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"/>
+                android:visibility="gone"
+                android:paddingBottom="16dp" />
 
             <!-- Состояние пустого списка -->
             <LinearLayout
@@ -136,19 +250,22 @@
                 android:visibility="gone">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
                     android:text="🏢"
                     android:textSize="48sp"
+                    android:gravity="center"
+                    android:background="#1A2642"
+                    android:padding="16dp"
                     android:layout_marginBottom="16dp"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Нет объектов"
-                    android:textSize="18sp"
+                    android:textSize="20sp"
                     android:textStyle="bold"
-                    android:textColor="#757575"
+                    android:textColor="#FFFFFF"
                     android:layout_marginBottom="8dp"/>
 
                 <TextView
@@ -156,19 +273,31 @@
                     android:layout_height="wrap_content"
                     android:text="Добавьте первый объект охраны"
                     android:textSize="14sp"
-                    android:textColor="#9E9E9E"
-                    android:gravity="center"/>
+                    android:textColor="#8F9BB3"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"/>
             </LinearLayout>
 
             <!-- Прогресс бар -->
             <ProgressBar
                 android:id="@+id/progressBar"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_gravity="center"
-                android:layout_marginTop="48dp"
-                android:indeterminateTint="#4CAF50"
+                android:layout_marginTop="32dp"
+                android:indeterminateTint="#2196F3"
                 android:visibility="gone"/>
+
+            <!-- Версия -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Горнизон · Объекты охраны v1.0.0"
+                android:textSize="11sp"
+                android:textColor="#3A4A6F"
+                android:layout_gravity="center"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp" />
 
         </LinearLayout> <!-- Закрытие единственного дочернего элемента -->
 

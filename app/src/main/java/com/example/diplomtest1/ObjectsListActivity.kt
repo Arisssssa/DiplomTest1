@@ -39,7 +39,6 @@ class ObjectsListActivity : AppCompatActivity() {
     private val objectsList = mutableListOf<SecurityObject>()
     private var userRoleId = 0 // 1-админ, 2-менеджер, 3-охранник
 
-    // 🔍 Сортировка и фильтрация
     private var currentSortOrder = SortOrder.BY_CREATED_AT_DESC
     private var currentFilter: FilterOption = FilterOption.ALL
 
@@ -103,7 +102,6 @@ class ObjectsListActivity : AppCompatActivity() {
         }
     }
 
-    // 🔍 НОВОЕ: Настройка поиска, сортировки и фильтрации
     private fun setupSearchAndFilters() {
         binding.etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -205,7 +203,6 @@ class ObjectsListActivity : AppCompatActivity() {
         }
     }
 
-    // 🔍 НОВОЕ: Применение фильтров, поиска и сортировки
     private fun applyFiltersAndSort() {
         var filtered = objectsList.toMutableList()
 
@@ -235,7 +232,7 @@ class ObjectsListActivity : AppCompatActivity() {
             }
         )
 
-        // Обновление UI
+        // Обновление U
         objectsAdapter.updateObjects(filtered)
         updateEmptyStateFiltered(filtered.isEmpty())
     }
@@ -258,7 +255,6 @@ class ObjectsListActivity : AppCompatActivity() {
         }
     }
 
-    // =============== ОСТАЛЬНОЙ КОД (без изменений) ===============
 
     private fun showObjectActionsDialog(objectItem: SecurityObject) {
         val options = arrayOf("Редактировать", "Удалить")

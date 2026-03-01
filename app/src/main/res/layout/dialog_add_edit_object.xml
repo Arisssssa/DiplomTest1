@@ -1,112 +1,446 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="16dp">
+    android:background="#0A1428"
+    android:padding="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="8dp">
+        android:padding="20dp"
+        android:background="#0A1428">
 
-        <!-- Название -->
+        <!-- Заголовок формы -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/edittext_background"
-            android:padding="16dp">
+            android:gravity="center_horizontal"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="🏢"
+                android:textSize="32sp"
+                android:gravity="center"
+                android:background="#1A2642"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Название объекта *"
-                android:textSize="14sp"
-                android:textColor="#388E3C"
+                android:text="Добавление объекта"
+                android:textSize="24sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp"/>
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="4dp" />
 
-            <EditText
-                android:id="@+id/etObjectName"
-                android:layout_width="match_parent"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:hint="Введите название"
-                android:inputType="text"
-                android:textSize="16sp"
-                android:textColor="#1B5E20"
-                android:background="@android:color/transparent"
-                android:maxLines="1"/>
+                android:text="НОВЫЙ ОБЪЕКТ ОХРАНЫ"
+                android:textSize="11sp"
+                android:textColor="#2196F3"
+                android:letterSpacing="0.8" />
         </LinearLayout>
 
-        <!-- Адрес -->
+        <!-- Разделитель: Основная информация -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/edittext_background"
-            android:padding="16dp">
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginVertical="8dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Адрес объекта *"
-                android:textSize="14sp"
-                android:textColor="#388E3C"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp"/>
+                android:text="ОСНОВНАЯ ИНФОРМАЦИЯ"
+                android:textSize="11sp"
+                android:textColor="#2196F3"
+                android:paddingHorizontal="16dp" />
 
-            <EditText
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+        </LinearLayout>
+
+        <!-- Название объекта -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="НАЗВАНИЕ ОБЪЕКТА *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3"
+            app:hintTextColor="#2196F3">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etObjectName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Введите название объекта"
+                android:inputType="text"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:maxLines="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Тип объекта (можно добавить позже) -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ТИП ОБЪЕКТА"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_manage"
+            app:startIconTint="#8F9BB3">
+
+            <Spinner
+                android:id="@+id/spinnerObjectType"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@android:color/transparent"
+                android:spinnerMode="dropdown"
+                android:popupBackground="#1A2642"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Разделитель: Расположение -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginVertical="16dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="РАСПОЛОЖЕНИЕ"
+                android:textSize="11sp"
+                android:textColor="#2196F3"
+                android:paddingHorizontal="16dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+        </LinearLayout>
+
+        <!-- Адрес объекта -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="АДРЕС ОБЪЕКТА *"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_dialog_map"
+            app:startIconTint="#8F9BB3"
+            app:hintTextColor="#2196F3">
+
+            <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etObjectAddress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Введите адрес"
+                android:hint="Введите полный адрес"
                 android:inputType="textPostalAddress"
-                android:textSize="16sp"
-                android:textColor="#1B5E20"
-                android:background="@android:color/transparent"
-                android:maxLines="3"/>
-        </LinearLayout>
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:minLines="2"
+                android:maxLines="3"
+                android:gravity="top" />
 
-        <!-- Описание -->
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Координаты (опционально) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="8dp"
-            android:background="@drawable/edittext_background"
-            android:padding="16dp">
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                app:boxBackgroundColor="#1A2642"
+                app:boxStrokeColor="#2A3A66"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxCornerRadiusTopEnd="8dp"
+                app:boxCornerRadiusTopStart="8dp"
+                app:boxCornerRadiusBottomEnd="8dp"
+                app:boxCornerRadiusBottomStart="8dp"
+                app:hintTextColor="#2196F3">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etLatitude"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:hint="55.7558"
+                    android:inputType="numberDecimal"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#8F9BB3"
+                    android:textSize="14sp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                app:boxBackgroundColor="#1A2642"
+                app:boxStrokeColor="#2A3A66"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxCornerRadiusTopEnd="8dp"
+                app:boxCornerRadiusTopStart="8dp"
+                app:boxCornerRadiusBottomEnd="8dp"
+                app:boxCornerRadiusBottomStart="8dp"
+                app:hintTextColor="#2196F3">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etLongitude"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:hint="37.6173"
+                    android:inputType="numberDecimal"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#8F9BB3"
+                    android:textSize="14sp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- Разделитель: Дополнительно -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginVertical="8dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Описание (необязательно)"
-                android:textSize="14sp"
-                android:textColor="#388E3C"
-                android:layout_marginBottom="8dp"/>
+                android:text="ДОПОЛНИТЕЛЬНО"
+                android:textSize="11sp"
+                android:textColor="#2196F3"
+                android:paddingHorizontal="16dp" />
 
-            <EditText
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#1E3A5F" />
+        </LinearLayout>
+
+        <!-- Описание -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ОПИСАНИЕ"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_edit"
+            app:startIconTint="#8F9BB3">
+
+            <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etObjectDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Дополнительная информация"
+                android:hint="Дополнительная информация об объекте"
                 android:inputType="textMultiLine"
-                android:textSize="16sp"
-                android:textColor="#1B5E20"
-                android:background="@android:color/transparent"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8F9BB3"
+                android:textSize="15sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
                 android:minLines="3"
-                android:maxLines="5"/>
-        </LinearLayout>
+                android:maxLines="5"
+                android:gravity="top" />
 
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Статус объекта -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="СТАТУС ОБЪЕКТА"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:letterSpacing="0.8"
+            android:layout_marginBottom="4dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:boxBackgroundColor="#1A2642"
+            app:boxStrokeColor="#2A3A66"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:startIconDrawable="@android:drawable/ic_menu_manage"
+            app:startIconTint="#8F9BB3">
+
+            <Spinner
+                android:id="@+id/spinnerStatus"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@android:color/transparent"
+                android:spinnerMode="dropdown"
+                android:popupBackground="#1A2642"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Подсказка об обязательных полях -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="* - обязательные поля"
             android:textSize="12sp"
-            android:textColor="#81C784"
-            android:layout_marginTop="8dp"/>
+            android:textColor="#8F9BB3"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Кнопки действий -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp">
+
+
+        </LinearLayout>
+
+        <!-- Версия -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Горнизон · Добавление объекта v1.0.0"
+            android:textSize="11sp"
+            android:textColor="#3A4A6F"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp" />
 
     </LinearLayout>
 </ScrollView>

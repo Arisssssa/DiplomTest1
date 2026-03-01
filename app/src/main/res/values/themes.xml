@@ -1,26 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Ваши существующие темы (НЕ МЕНЯЕМ) -->
+    <!-- Существующие темы - обновленные цвета -->
     <style name="Theme.DiplomTest1" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <item name="colorPrimary">#4CAF50</item>
-        <item name="colorPrimaryDark">#2E7D32</item>
-        <item name="colorAccent">#2196F3</item>
+        <item name="colorPrimary">#2196F3</item>
+        <item name="colorPrimaryDark">#1976D2</item>
+        <item name="colorAccent">#2979FF</item>
     </style>
+
     <style name="Theme.DiplomTest1.Material" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <item name="colorPrimary">#4CAF50</item>
-        <item name="colorPrimaryDark">#2E7D32</item>
-        <item name="colorAccent">#2196F3</item>
+        <item name="colorPrimary">#2196F3</item>
+        <item name="colorPrimaryDark">#1976D2</item>
+        <item name="colorAccent">#2979FF</item>
     </style>
 
-    <!-- ✅ НОВАЯ ТЕМА ДЛЯ АКТИВНОСТЕЙ С Material Components -->
+    <!-- НОВАЯ ТЕМА ДЛЯ АКТИВНОСТЕЙ С Material Components -->
     <style name="Theme.DiplomTest1.MaterialComponents" parent="Theme.MaterialComponents.DayNight">
-        <!-- Сохраняем ваши цвета -->
-        <item name="colorPrimary">#4CAF50</item>
-        <item name="colorPrimaryVariant">#2E7D32</item>
+        <!-- Основные цвета - синяя гамма -->
+        <item name="colorPrimary">#2196F3</item>
+        <item name="colorPrimaryVariant">#1976D2</item>
         <item name="colorOnPrimary">@android:color/white</item>
-        <item name="colorSecondary">#2196F3</item>
-        <!-- Для Material 3 замените colorAccent на colorSecondary -->
+
+        <!-- Вторичные цвета - голубой акцент -->
+        <item name="colorSecondary">#4FC3FF</item>
+        <item name="colorSecondaryVariant">#0288D1</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+
+        <!-- Фоновые цвета -->
+        <item name="android:colorBackground">#0A1428</item>
+        <item name="colorSurface">#1A2642</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+
+        <!-- Цвета ошибок и предупреждений -->
+        <item name="colorError">#EF5350</item>
+        <item name="colorOnError">@android:color/white</item>
+
+        <!-- Дополнительные акценты -->
+        <item name="colorPrimaryDark">#0D47A1</item>
+        <item name="colorAccent">#2979FF</item>
     </style>
 
-
+    <!-- Темная тема для отдельных экранов -->
+    <style name="Theme.DiplomTest1.Dark" parent="Theme.MaterialComponents.DayNight">
+        <item name="colorPrimary">#2196F3</item>
+        <item name="colorPrimaryVariant">#1976D2</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">#4FC3FF</item>
+        <item name="colorSecondaryVariant">#0288D1</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="android:colorBackground">#0A1428</item>
+        <item name="colorSurface">#1A2642</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="colorError">#EF5350</item>
+    </style>
 </resources>

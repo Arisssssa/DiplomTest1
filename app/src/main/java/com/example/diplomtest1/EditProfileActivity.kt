@@ -17,9 +17,9 @@ class EditProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit_profile)
 
-        // Получаем данные из ProfileActivity
+        //получаем данные
         val userId = intent.getIntExtra("user_id", 0)
-        val employeeId = intent.getIntExtra("employee_id", 0) // ← НОВОЕ!
+        val employeeId = intent.getIntExtra("employee_id", 0)
         val currentLogin = intent.getStringExtra("login") ?: ""
         val currentEmail = intent.getStringExtra("email") ?: ""
         val currentPhone = intent.getStringExtra("phone") ?: ""
@@ -27,14 +27,14 @@ class EditProfileActivity : AppCompatActivity() {
         val currentLastName = intent.getStringExtra("last_name") ?: ""
         val currentMiddleName = intent.getStringExtra("middle_name") ?: ""
 
-        // Проверка корректности
+        // проверка корректности
         if (userId <= 0 || employeeId <= 0) {
             Toast.makeText(this, "Ошибка: не указан сотрудник", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
 
-        // Заполняем поля
+        //заполняем поля
         findViewById<android.widget.EditText>(R.id.etEditLogin).setText(currentLogin)
         findViewById<android.widget.EditText>(R.id.etEditEmail).setText(currentEmail)
         findViewById<android.widget.EditText>(R.id.etEditPhone).setText(currentPhone)
@@ -50,14 +50,14 @@ class EditProfileActivity : AppCompatActivity() {
             val newLastName = findViewById<android.widget.EditText>(R.id.etEditLastName).text.toString().trim()
             val newMiddleName = findViewById<android.widget.EditText>(R.id.etEditMiddleName).text.toString().trim()
 
-            // Проверка обязательных полей
+            //проверкаобязательных полей
             if (newLogin.isEmpty() || newEmail.isEmpty() || newPhone.isEmpty() ||
                 newFirstName.isEmpty() || newLastName.isEmpty()) {
                 Toast.makeText(this, "Заполните все обязательные поля", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // Обновление в БД
+            //обновление в БД
             CoroutineScope(Dispatchers.IO).launch {
                 var userUpdated = false
                 var empUpdated = false
@@ -70,7 +70,7 @@ class EditProfileActivity : AppCompatActivity() {
                         DatabaseConfig.PASS
                     )
 
-                    // 1. Обновляем users (учётные данные)
+                    //обновляем users
                     val userStmt = conn.prepareStatement(
                         "UPDATE users SET login = ?, email = ?, phone = ? WHERE id = ?"
                     )
@@ -81,7 +81,7 @@ class EditProfileActivity : AppCompatActivity() {
                     userUpdated = userStmt.executeUpdate() > 0
                     userStmt.close()
 
-                    // 2. Обновляем employees (ФИО)
+                    //обновляем employees
                     val empStmt = conn.prepareStatement(
                         "UPDATE employees SET first_name = ?, last_name = ?, middle_name = ? WHERE id = ?"
                     )
@@ -98,12 +98,10 @@ class EditProfileActivity : AppCompatActivity() {
                         if (userUpdated && empUpdated) {
                             Toast.makeText(this@EditProfileActivity, "Данные успешно обновлены!", Toast.LENGTH_SHORT).show()
 
-                            // Возвращаем ТОЛЬКО учётные данные (ФИО будет перезагружено из БД в ProfileActivity)
                             val resultIntent = Intent().apply {
                                 putExtra("updated_login", newLogin)
                                 putExtra("updated_email", newEmail)
                                 putExtra("updated_phone", newPhone)
-                                // ФИО не возвращаем — ProfileActivity сам загрузит актуальные из employees!
                             }
                             setResult(RESULT_OK, resultIntent)
                             finish()

@@ -4,37 +4,40 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#F8FDF8">
+    android:background="#0A1428">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
 
         <!-- Заголовок профиля -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="32dp"
+            android:background="@drawable/card_dark_bg"
+            android:padding="16dp">
 
             <!-- Аватар -->
             <LinearLayout
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:background="@drawable/profile_circle_bg"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/circle_blue_gradient"
                 android:gravity="center"
-                android:layout_marginEnd="16dp">
+                android:layout_marginEnd="16dp"
+                android:elevation="4dp">
 
                 <TextView
                     android:id="@+id/tvAvatarInitials"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Г"
-                    android:textSize="28sp"
+                    android:text="ИИ"
+                    android:textSize="24sp"
                     android:textStyle="bold"
-                    android:textColor="#FFFFFF"/>
+                    android:textColor="@color/white"/>
             </LinearLayout>
 
             <!-- Информация о пользователе -->
@@ -50,33 +53,34 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Иван Иванов"
-                    android:textSize="22sp"
+                    android:textSize="20sp"
                     android:textStyle="bold"
-                    android:textColor="#1B5E20"/>
+                    android:textColor="@color/white"
+                    android:layout_marginBottom="4dp"/>
 
                 <TextView
                     android:id="@+id/tvRole"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Администратор"
-                    android:textSize="14sp"
-                    android:textColor="#4CAF50"
+                    android:text="АДМИНИСТРАТОР"
+                    android:textSize="11sp"
+                    android:textColor="@color/blue"
                     android:textStyle="bold"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/role_badge"
-                    android:paddingHorizontal="12dp"
+                    android:letterSpacing="0.8"
+                    android:background="@drawable/role_badge_dark"
+                    android:paddingHorizontal="10dp"
                     android:paddingVertical="4dp"/>
             </LinearLayout>
 
             <!-- Иконка настроек -->
             <ImageView
                 android:id="@+id/ivSettings"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:src="@drawable/ic_settings"
-                android:padding="12dp"
+                android:padding="10dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                app:tint="#4CAF50" />
+                app:tint="@color/blue" />
         </LinearLayout>
 
         <!-- Карточка: Личная информация -->
@@ -84,42 +88,42 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_background"
-            android:layout_marginBottom="24dp"
+            android:background="@drawable/card_dark_bg"
+            android:layout_marginBottom="20dp"
             android:padding="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Личная информация"
-                android:textSize="18sp"
+                android:text="ЛИЧНАЯ ИНФОРМАЦИЯ"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="#2E7D32"
-                android:layout_marginBottom="16dp"/>
+                android:textColor="@color/blue"
+                android:letterSpacing="0.8"
+                android:layout_marginBottom="20dp"/>
 
             <!-- Информация в строках -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="12dp">
+                android:layout_marginBottom="16dp">
 
                 <TextView
-                    android:layout_width="0dp"
+                    android:layout_width="100dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Логин:"
+                    android:text="Логин"
                     android:textSize="14sp"
-                    android:textColor="#757575"/>
+                    android:textColor="@color/gray"/>
 
                 <TextView
                     android:id="@+id/tvLogin"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1.5"
+                    android:layout_weight="1"
                     android:text="ivanov_i"
                     android:textSize="14sp"
-                    android:textColor="#1B5E20"
+                    android:textColor="@color/white"
                     android:textStyle="normal"
                     android:gravity="end"/>
             </LinearLayout>
@@ -128,49 +132,46 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="12dp">
+                android:layout_marginBottom="16dp">
 
                 <TextView
-                    android:layout_width="0dp"
+                    android:layout_width="100dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Email:"
+                    android:text="Email"
                     android:textSize="14sp"
-                    android:textColor="#757575"/>
+                    android:textColor="@color/gray"/>
 
                 <TextView
                     android:id="@+id/tvEmail"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1.5"
+                    android:layout_weight="1"
                     android:text="ivanov@garrison.ru"
                     android:textSize="14sp"
-                    android:textColor="#1B5E20"
+                    android:textColor="@color/white"
                     android:gravity="end"/>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="4dp">
+                android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="0dp"
+                    android:layout_width="100dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Телефон:"
+                    android:text="Телефон"
                     android:textSize="14sp"
-                    android:textColor="#757575"/>
+                    android:textColor="@color/gray"/>
 
                 <TextView
                     android:id="@+id/tvPhone"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1.5"
+                    android:layout_weight="1"
                     android:text="+7 (999) 123-45-67"
                     android:textSize="14sp"
-                    android:textColor="#1B5E20"
+                    android:textColor="@color/white"
                     android:gravity="end"/>
             </LinearLayout>
         </LinearLayout>
@@ -180,28 +181,29 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_background"
-            android:layout_marginBottom="24dp"
+            android:background="@drawable/card_dark_bg"
+            android:layout_marginBottom="20dp"
             android:padding="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Действия с профилем"
-                android:textSize="18sp"
+                android:text="ДЕЙСТВИЯ"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="#2E7D32"
+                android:textColor="@color/blue"
+                android:letterSpacing="0.8"
                 android:layout_marginBottom="16dp"/>
 
             <!-- Кнопка редактирования -->
             <Button
                 android:id="@+id/btnEditProfile"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_outline_green"
-                android:text="✏️ Редактировать профиль"
-                android:textColor="#2E7D32"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_outline_blue"
+                android:text="Редактировать профиль"
+                android:textColor="@color/blue"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"
                 android:layout_marginBottom="12dp"/>
@@ -210,11 +212,11 @@
             <Button
                 android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_logout"
-                android:text="🚪 Выйти из системы"
-                android:textColor="#E53935"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_logout_dark"
+                android:text="Выйти из системы"
+                android:textColor="#EF5350"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"/>
         </LinearLayout>
@@ -225,31 +227,31 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_background"
-            android:layout_marginBottom="24dp"
+            android:background="@drawable/card_dark_bg"
+            android:layout_marginBottom="20dp"
             android:padding="20dp"
             android:visibility="gone">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🛡️ Функционал охранника"
-                android:textSize="18sp"
+                android:text="ОХРАННИК"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="#2E7D32"
+                android:textColor="@color/blue"
+                android:letterSpacing="0.8"
                 android:layout_marginBottom="16dp"/>
 
             <Button
                 android:id="@+id/btnMyShifts"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_green_gradient"
-                android:text="📋 Мои смены"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_blue_gradient"
+                android:text="Мои смены"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
-                android:stateListAnimator="@null"
-                android:layout_marginBottom="8dp"/>
+                android:stateListAnimator="@null"/>
         </LinearLayout>
 
         <!-- Карточка: Функционал для МЕНЕДЖЕРА (роль 2) -->
@@ -258,29 +260,30 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_background"
-            android:layout_marginBottom="24dp"
+            android:background="@drawable/card_dark_bg"
+            android:layout_marginBottom="20dp"
             android:padding="20dp"
             android:visibility="gone">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="👨‍💼 Управление"
-                android:textSize="18sp"
+                android:text="МЕНЕДЖЕР"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="#2E7D32"
+                android:textColor="@color/blue"
+                android:letterSpacing="0.8"
                 android:layout_marginBottom="16dp"/>
 
             <!-- СОТРУДНИКИ -->
             <Button
                 android:id="@+id/btnEmployees"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_green_light"
-                android:text="👥 Сотрудники"
-                android:textColor="#2E7D32"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_dark"
+                android:text="Сотрудники"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"
                 android:layout_marginBottom="8dp"/>
@@ -289,11 +292,11 @@
             <Button
                 android:id="@+id/btnObjects"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_green_light"
-                android:text="🏢 Объекты охраны"
-                android:textColor="#2E7D32"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_dark"
+                android:text="Объекты охраны"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"
                 android:layout_marginBottom="8dp"/>
@@ -302,11 +305,11 @@
             <Button
                 android:id="@+id/btnShifts"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_green_light"
-                android:text="📋 Наряды"
-                android:textColor="#2E7D32"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_dark"
+                android:text="Наряды"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"/>
         </LinearLayout>
@@ -317,29 +320,30 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_background"
-            android:layout_marginBottom="24dp"
+            android:background="@drawable/card_dark_bg"
+            android:layout_marginBottom="20dp"
             android:padding="20dp"
             android:visibility="gone">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="⚙️ Администрирование"
-                android:textSize="18sp"
+                android:text="АДМИНИСТРИРОВАНИЕ"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="#2E7D32"
+                android:textColor="@color/blue"
+                android:letterSpacing="0.8"
                 android:layout_marginBottom="16dp"/>
 
             <!-- УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ -->
             <Button
                 android:id="@+id/btnUsers"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_green_dark"
-                android:text="👥 Управление пользователями"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_blue_gradient"
+                android:text="Пользователи"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"
                 android:layout_marginBottom="8dp"/>
@@ -348,11 +352,11 @@
             <Button
                 android:id="@+id/btnPaymentTypes"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_green_dark"
-                android:text="💰Выплаты"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_dark"
+                android:text="Выплаты"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"
                 android:layout_marginBottom="8dp"/>
@@ -361,11 +365,11 @@
             <Button
                 android:id="@+id/btnEmployeesAdmin"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_green_dark"
-                android:text="👥 Сотрудники"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_dark"
+                android:text="Сотрудники"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"
                 android:layout_marginBottom="8dp"/>
@@ -374,54 +378,50 @@
             <Button
                 android:id="@+id/btnObjectsAdmin"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_green_dark"
-                android:text="🏢 Объекты охраны"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_dark"
+                android:text="Объекты"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"
                 android:layout_marginBottom="8dp"/>
-
 
             <!-- Кнопка Дашборда -->
             <Button
                 android:id="@+id/btnDashboard"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:backgroundTint="#4CAF50"
-                android:background="@drawable/button_green_dark"
-                android:drawablePadding="8dp"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_dark"
+                android:text="Круговая диаграмма"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"
-                android:layout_marginBottom="8dp"
-                android:text="Круговая диаграмма"
-                android:textColor="#FFFFFF" />
+                android:layout_marginBottom="8dp"/>
 
-            <!-- Кнопка Дашборда -->
+            <!-- Кнопка Чаты -->
             <Button
                 android:id="@+id/btnChats"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:backgroundTint="#4CAF50"
-                android:background="@drawable/button_green_dark"
-                android:drawablePadding="8dp"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_dark"
+                android:text="Чаты"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"
-                android:layout_marginBottom="8dp"
-                android:text="Чаты"
-                android:textColor="#FFFFFF" />
+                android:layout_marginBottom="8dp"/>
+
             <!-- Наряды для админа -->
             <Button
                 android:id="@+id/btnShiftsAdmin"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/button_green_dark"
-                android:text="📋 Наряды"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:layout_height="52dp"
+                android:background="@drawable/button_dark"
+                android:text="Наряды"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="normal"
                 android:stateListAnimator="@null"/>
         </LinearLayout>
@@ -429,19 +429,19 @@
         <!-- Прогресс бар -->
         <ProgressBar
             android:id="@+id/progressBar"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_gravity="center"
             android:visibility="gone"
-            android:indeterminateTint="#4CAF50"/>
+            android:indeterminateTint="@color/blue"/>
 
         <!-- Информация о версии -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Горнизон v1.0.0"
-            android:textSize="12sp"
-            android:textColor="#A5D6A7"
+            android:text="Горнизон · v1.0.0"
+            android:textSize="11sp"
+            android:textColor="#3A4A6F"
             android:layout_gravity="center"
             android:layout_marginTop="16dp"/>
 

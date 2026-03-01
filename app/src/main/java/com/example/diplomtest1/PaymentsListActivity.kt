@@ -46,7 +46,7 @@ class PaymentsListActivity : AppCompatActivity() {
     private val paymentsList = mutableListOf<Payment>()
     private var userRoleId = 0
 
-    // 🔍 Фильтр и поиск
+    // Фильтр и поиск
     private var currentSortOrder = SortOrder.BY_DATE_DESC
     private var currentFilter: FilterOption = FilterOption.ALL
     private val fullPaymentList = mutableListOf<Payment>()
@@ -132,6 +132,7 @@ class PaymentsListActivity : AppCompatActivity() {
         }
     }
 
+    @SuppressLint("MissingInflatedId")
     private fun showFilterDialog() {
         val filterView = LayoutInflater.from(this).inflate(R.layout.dialog_filter_payments, null)
 
@@ -144,13 +145,12 @@ class PaymentsListActivity : AppCompatActivity() {
         loadEmployeesForFilterSpinner(spEmployeeFilter)
         loadPaymentTypesForFilterSpinner(spPaymentTypeFilter)
 
-        // Устанавливаем текущие значения фильтров
+        // Устанавливаем значения фильтров
         selectedEmployeeFilter?.let { selectedEmployee ->
             // Ждем загрузки адаптера
             spEmployeeFilter.post {
                 val adapter = spEmployeeFilter.adapter as? ArrayAdapter<*>
                 adapter?.let { arrAdapter ->
-                    // Исправление: используем явное преобразование в Int
                     val itemCount = arrAdapter.count
                     for (i in 0 until itemCount) {  // Теперь itemCount точно Int, не Int?
                         if (arrAdapter.getItem(i).toString() == selectedEmployee) {
@@ -163,11 +163,9 @@ class PaymentsListActivity : AppCompatActivity() {
         }
 
         selectedPaymentTypeFilter?.let { selectedType ->
-            // Ждем загрузки адаптера
             spPaymentTypeFilter.post {
                 val adapter = spPaymentTypeFilter.adapter as? ArrayAdapter<*>
                 adapter?.let { arrAdapter ->
-                    // Исправление: используем явное преобразование в Int
                     val itemCount = arrAdapter.count
                     for (i in 0 until itemCount) {  // Теперь itemCount точно Int, не Int?
                         if (arrAdapter.getItem(i).toString() == selectedType) {
@@ -300,7 +298,7 @@ class PaymentsListActivity : AppCompatActivity() {
     private fun applyFilters() {
         var filtered = fullPaymentList.toMutableList()
 
-        // 🔍 Поиск по тексту
+        // Поиск по тексту
         val query = binding.etSearch.text.toString().lowercase().trim()
         if (query.isNotEmpty()) {
             filtered = filtered.filter { payment ->
@@ -310,7 +308,7 @@ class PaymentsListActivity : AppCompatActivity() {
             }.toMutableList()
         }
 
-        // 🗂 Фильтры
+        // Фильтры
         if (selectedEmployeeFilter != null) {
             filtered = filtered.filter { it.employeeFio == selectedEmployeeFilter }.toMutableList()
         }
@@ -323,7 +321,7 @@ class PaymentsListActivity : AppCompatActivity() {
             filtered = filtered.filter { it.paymentDate == selectedDateFilter }.toMutableList()
         }
 
-        // 🔀 Сортировка
+        // Сортировка
         filtered.sortWith(
             when (currentSortOrder) {
                 SortOrder.BY_DATE_ASC -> compareBy { it.paymentDate }
@@ -333,7 +331,7 @@ class PaymentsListActivity : AppCompatActivity() {
             }
         )
 
-        // 🖥 Обновление UI
+        //Обновление UI
         paymentsList.clear()
         paymentsList.addAll(filtered)
         paymentsAdapter.notifyDataSetChanged()
@@ -350,7 +348,6 @@ class PaymentsListActivity : AppCompatActivity() {
         }
     }
 
-    // =============== Dialogs ===============
 
     @SuppressLint("MissingInflatedId")
     private fun showAddPaymentDialog() {
@@ -445,8 +442,6 @@ class PaymentsListActivity : AppCompatActivity() {
         etAmount.setText(paymentItem.amount.toString())
         etPaymentDate.setText(paymentItem.paymentDate)
         etDescription.setText(paymentItem.description ?: "")
-
-        // Загрузка сотрудников в Spinner с установкой выбранного
         loadEmployeesForSpinner(spEmployee) {
             val employees = spEmployee.tag as? List<Pair<Int, String>>
             employees?.forEachIndexed { index, pair ->
@@ -455,8 +450,6 @@ class PaymentsListActivity : AppCompatActivity() {
                 }
             }
         }
-
-        // Загрузка типов платежей в Spinner с установкой выбранного
         loadPaymentTypesForSpinner(spPaymentType) {
             val types = spPaymentType.tag as? List<Pair<Int, String>>
             types?.forEachIndexed { index, pair ->
@@ -465,7 +458,6 @@ class PaymentsListActivity : AppCompatActivity() {
                 }
             }
         }
-
         val dialog = AlertDialog.Builder(this)
             .setTitle("Редактировать платеж")
             .setView(dialogView)
@@ -547,7 +539,6 @@ class PaymentsListActivity : AppCompatActivity() {
             .show()
     }
 
-    // =============== CRUD ===============
 
     private fun addPayment(
         amount: Double,
@@ -566,7 +557,6 @@ class PaymentsListActivity : AppCompatActivity() {
                     DatabaseConfig.PASS
                 )
 
-                // Конвертируем строку в java.sql.Date
                 val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
                 val parsedDate = dateFormat.parse(paymentDate)
                 val sqlDate = java.sql.Date(parsedDate.time)
@@ -619,7 +609,6 @@ class PaymentsListActivity : AppCompatActivity() {
                     DatabaseConfig.PASS
                 )
 
-                // Конвертируем строку в java.sql.Date
                 val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
                 val parsedDate = dateFormat.parse(paymentDate)
                 val sqlDate = java.sql.Date(parsedDate.time)
@@ -633,7 +622,7 @@ class PaymentsListActivity : AppCompatActivity() {
                 stmt.setInt(1, employeeId)
                 stmt.setInt(2, paymentTypeId)
                 stmt.setDouble(3, amount)
-                stmt.setDate(4, sqlDate) // Используем setDate вместо setString
+                stmt.setDate(4, sqlDate)
                 stmt.setString(5, description)
                 stmt.setInt(6, id)
 
@@ -694,7 +683,6 @@ class PaymentsListActivity : AppCompatActivity() {
         loadPayments()
     }
 
-    // =============== Вспомогательные методы ===============
 
     private fun loadEmployeesForSpinner(spinner: Spinner, onLoaded: (() -> Unit)? = null) {
         CoroutineScope(Dispatchers.IO).launch {

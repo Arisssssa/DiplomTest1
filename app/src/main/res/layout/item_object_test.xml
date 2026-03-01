@@ -1,66 +1,214 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cardObject"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="@drawable/card_background"
-    android:layout_marginBottom="16dp"
-    android:padding="16dp"
-    android:elevation="2dp">
+    android:background="@drawable/card_dark_bg"
+    android:layout_marginBottom="12dp"
+    android:padding="0dp"
+    android:elevation="0dp">
+
+    <!-- Верхний индикатор статуса -->
+    <View
+        android:id="@+id/viewStatusIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="#4FC3FF" />
 
     <!-- Информация об объекте -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_marginBottom="12dp">
+        android:padding="16dp"
+        android:background="#1A2642"
+        android:layout_marginBottom="0dp">
 
-        <TextView
-            android:id="@+id/tvObjectName"
-            android:layout_width="wrap_content"
+        <!-- Верхняя строка: иконка, название и статус -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Название объекта"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#2E7D32"/>
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
 
-        <TextView
-            android:id="@+id/tvObjectAddress"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Адрес"
-            android:textSize="14sp"
-            android:textColor="#757575"
-            android:layout_marginTop="4dp"/>
+            <!-- Иконка объекта -->
+            <LinearLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="#1E3A5F"
+                android:gravity="center"
+                android:layout_marginEnd="12dp">
 
-        <TextView
-            android:id="@+id/tvObjectDescription"
-            android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/tvObjectIcon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏢"
+                    android:textSize="24sp"/>
+            </LinearLayout>
+
+            <!-- Название и тип -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvObjectName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Торговый центр 'Галактика'"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:maxLines="1"
+                    android:ellipsize="end"/>
+
+                <TextView
+                    android:id="@+id/tvObjectType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Торговый центр"
+                    android:textSize="12sp"
+                    android:textColor="#4FC3FF"
+                    android:layout_marginTop="2dp"/>
+
+            </LinearLayout>
+
+            <!-- Бейдж статуса -->
+            <TextView
+                android:id="@+id/tvObjectStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Активен"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#4FC3FF"
+                android:background="#1E3A5F"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:layout_gravity="top"/>
+
+        </LinearLayout>
+
+        <!-- Адрес -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Описание"
-            android:textSize="14sp"
-            android:textColor="#9E9E9E"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="20dp"
+                android:layout_height="wrap_content"
+                android:text="📍"
+                android:textSize="14sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvObjectAddress"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="г. Москва, ул. Ленина, д. 10"
+                android:textSize="14sp"
+                android:textColor="#8F9BB3"
+                android:maxLines="2"
+                android:ellipsize="end" />
+
+        </LinearLayout>
+
+        <!-- Количество сотрудников на объекте -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="20dp"
+                android:layout_height="wrap_content"
+                android:text="👥"
+                android:textSize="14sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvObjectEmployeesCount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Сотрудников: 8"
+                android:textSize="14sp"
+                android:textColor="#8F9BB3" />
+
+        </LinearLayout>
+
+        <!-- Описание (показывается при наличии) -->
+        <LinearLayout
+            android:id="@+id/layoutDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="20dp"
+                android:layout_height="wrap_content"
+                android:text="📝"
+                android:textSize="14sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvObjectDescription"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Описание объекта охраны"
+                android:textSize="14sp"
+                android:textColor="#8F9BB3"
+                android:maxLines="2"
+                android:ellipsize="end" />
+
+        </LinearLayout>
+
+        <!-- Дата добавления -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
             android:layout_marginTop="4dp"
-            android:visibility="gone"/>
+            android:layout_marginBottom="4dp">
 
-        <TextView
-            android:id="@+id/tvObjectCreatedAt"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Добавлен: 01.01.2023 10:00"
-            android:textSize="12sp"
-            android:textColor="#BDBDBD"
-            android:layout_marginTop="8dp"/>
+            <TextView
+                android:layout_width="20dp"
+                android:layout_height="wrap_content"
+                android:text="📅"
+                android:textSize="12sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvObjectCreatedAt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Добавлен: 01.01.2023"
+                android:textSize="12sp"
+                android:textColor="#5A6A8F" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
     <!-- Разделитель -->
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#E0E0E0"
-        android:layout_marginVertical="8dp"/>
+        android:background="#2A3A66"/>
 
     <!-- Кнопки действий -->
     <LinearLayout
@@ -68,36 +216,42 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:gravity="center">
+        android:gravity="center"
+        android:background="#1A2642"
+        android:padding="12dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnEditObject"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="42dp"
             android:layout_weight="1"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="6dp"
             android:text="Редактировать"
-            android:textSize="14sp"
-            android:backgroundTint="#2196F3"
+            android:textSize="13sp"
             android:textColor="#FFFFFF"
-            android:drawableStart="@drawable/ic_edit"
-            android:drawableTint="#FFFFFF"/>
+            android:backgroundTint="#2196F3"
+            app:cornerRadius="6dp"
+            app:icon="@drawable/ic_edit"
+            app:iconGravity="textStart"
+            app:iconTint="#FFFFFF"
+            app:iconPadding="4dp"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDeleteObject"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="42dp"
             android:layout_weight="1"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:text="Удалить"
-            android:textSize="14sp"
-            android:backgroundTint="#F44336"
+            android:textSize="13sp"
             android:textColor="#FFFFFF"
-            android:drawableStart="@drawable/ic_delete"
-            android:drawableTint="#FFFFFF"/>
+            android:backgroundTint="#EF5350"
+            app:cornerRadius="6dp"
+            app:icon="@drawable/ic_delete"
+            app:iconGravity="textStart"
+            app:iconTint="#FFFFFF"
+            app:iconPadding="4dp"/>
 
     </LinearLayout>
-
-
 
 </LinearLayout>

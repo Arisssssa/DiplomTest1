@@ -1,36 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Основные цвета -->
-    <color name="purple_500">#4CAF50</color> <!-- Зеленый вместо фиолетового -->
-    <color name="purple_700">#388E3C</color>
-    <color name="teal_200">#81C784</color>
-    <color name="teal_700">#2E7D32</color>
+    <!-- Основные цвета - синяя палитра -->
+    <color name="purple_500">#2196F3</color>
+    <color name="purple_700">#1976D2</color>
+    <color name="teal_200">#4FC3FF</color>
+    <color name="teal_700">#0288D1</color>
 
-    <!-- Зеленая палитра -->
-    <color name="green_primary">#4CAF50</color>
-    <color name="green_dark">#388E3C</color>
-    <color name="green_light">#C8E6C9</color>
-    <color name="green_vk">#2E7D32</color>
-    <color name="green_background">#F8FDF8</color>
-    <color name="green_text_dark">#1B5E20</color>
-    <color name="green_text_light">#66BB6A</color>
+    <!-- Сине-голубая палитра -->
+    <color name="blue_primary">#2196F3</color>
+    <color name="blue_dark">#1976D2</color>
+    <color name="blue_deep">#0D47A1</color>
+    <color name="blue_navy">#0A1929</color>
+    <color name="blue_light">#4FC3FF</color>
+    <color name="blue_sky">#81D4FA</color>
+    <color name="blue_accent">#2979FF</color>
+
+    <!-- Темные оттенки -->
+    <color name="dark_bg">#0A1428</color>
+    <color name="dark_surface">#1A2642</color>
+    <color name="dark_elevated">#25355A</color>
+    <color name="dark_stroke">#2A3A66</color>
 
     <!-- Системные цвета -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
+    <!-- Для чата и интерфейсов -->
+    <color name="gray_light">#B0BEC5</color>
+    <color name="gray">#78909C</color>
+    <color name="gray_dark">#546E7A</color>
+    <color name="light_blue">#B3E5FC</color>
+    <color name="purple_light">#CE93D8</color>
 
-
-        <!-- Для чата -->
-        <color name="gray_light">#FFE0E0E0</color>
-        <color name="gray">#FF9E9E9E</color>
-        <color name="gray_dark">#FF616161</color>
-        <color name="light_blue">#FFE3F2FD</color>
-        <color name="purple_light">#FFF3E5F5</color>
-
-        <!-- Дополнительные -->
-        <color name="green">#FF4CAF50</color>
-        <color name="red">#FFF44336</color>
-        <color name="blue">#FF2196F3</color>
-        <color name="orange">#FFFF9800</color>
+    <!-- Дополнительные -->
+    <color name="green">#4CAF50</color> <!-- Оставлен для совместимости -->
+    <color name="red">#EF5350</color>
+    <color name="blue">#2196F3</color>
+    <color name="orange">#FFA726</color>
 </resources>

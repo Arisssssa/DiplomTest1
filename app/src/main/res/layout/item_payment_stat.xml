@@ -1,74 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardPaymentStat"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:layout_marginBottom="12dp"
-    android:padding="12dp"
-    android:background="?attr/selectableItemBackground">
+    android:padding="16dp"
+    android:background="@drawable/card_dark_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginBottom="4dp">
+        android:layout_marginBottom="8dp">
 
-        <TextView
-            android:id="@+id/tvTypeName"
+        <!-- Цветной индикатор типа -->
+        <View
+            android:id="@+id/viewColorIndicator"
+            android:layout_width="4dp"
+            android:layout_height="40dp"
+            android:background="#4FC3FF"
+            android:layout_marginEnd="12dp" />
+
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Тип платежа"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="#2E7D32" />
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tvAmount"
+            <TextView
+                android:id="@+id/tvTypeName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Оклад"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/tvCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="284 платежа"
+                android:textSize="13sp"
+                android:textColor="#8F9BB3"
+                android:layout_marginTop="2dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="0 ₽"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="#2E7D32" />
+            android:orientation="vertical"
+            android:gravity="end">
+
+            <TextView
+                android:id="@+id/tvAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1,245,600 ₽"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#4FC3FF" />
+
+            <TextView
+                android:id="@+id/tvPercentage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="52.3%"
+                android:textSize="13sp"
+                android:textColor="#8F9BB3"
+                android:textStyle="bold"
+                android:layout_marginTop="2dp" />
+
+        </LinearLayout>
 
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="4dp">
-
-        <TextView
-            android:id="@+id/tvCount"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="0 платежей"
-            android:textSize="14sp"
-            android:textColor="#757575" />
-
-        <TextView
-            android:id="@+id/tvPercentage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0%"
-            android:textSize="14sp"
-            android:textColor="#757575"
-            android:textStyle="bold" />
-
-    </LinearLayout>
-
-    <!-- Полоска процента -->
-    <ProgressBar
-        android:id="@+id/progressBar"
-        style="?android:attr/progressBarStyleHorizontal"
+    <!-- Полоска процента (кастомная) -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="8dp"
-        android:progress="0"
-        android:max="100"
-        android:progressTint="#4CAF50"
-        android:progressBackgroundTint="#E0E0E0" />
+        android:layout_marginTop="8dp"
+        android:background="#1E3A5F">
+
+        <View
+            android:id="@+id/viewProgress"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="#4FC3FF"
+            android:layout_gravity="start" />
+
+    </FrameLayout>
+
+    <!-- Дополнительная информация (опционально) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Средний платеж:"
+            android:textSize="12sp"
+            android:textColor="#8F9BB3" />
+
+        <TextView
+            android:id="@+id/tvAvgAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="4,385 ₽"
+            android:textSize="12sp"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
 
 </LinearLayout>
